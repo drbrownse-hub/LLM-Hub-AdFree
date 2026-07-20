@@ -37,7 +37,6 @@ import com.llmhub.llmhub.repository.GithubRepository
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.ui.platform.LocalContext
-import com.llmhub.llmhub.ads.BannerAd
 import com.llmhub.llmhub.data.ThemePreferences
 
 data class FeatureCard(
@@ -50,18 +49,13 @@ data class FeatureCard(
 )
 
 
-/** Routes that require a Premium subscription. */
-private val PREMIUM_ROUTES = setOf("image_generator", "vibe_coder")
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     onNavigateToFeature: (String) -> Unit,
     onNavigateToSettings: () -> Unit,
     onNavigateToModels: () -> Unit,
-    onNavigateToChatHistory: () -> Unit,
-    onNavigateToPremium: () -> Unit = {},
-    isPremium: Boolean = false
+    onNavigateToChatHistory: () -> Unit
 ) {
     val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
@@ -183,50 +177,6 @@ fun HomeScreen(
                     }
                     */
                     
-                    // GitHub Stars
-                    val stars by preferences.githubStars.collectAsState(initial = 0)
-                    
-                    // Sync stars once
-                    LaunchedEffect(Unit) {
-                        GithubRepository.refreshStars(preferences)
-                    }
-
-                    if (stars > 0) {
-                        Surface(
-                            shape = CircleShape,
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                            modifier = Modifier
-                                .padding(end = 8.dp)
-                                .clip(CircleShape)
-                                .clickable { uriHandler.openUri("https://github.com/timmyy123/LLM-Hub") }
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Icon(
-                                    imageVector = rememberGithubIcon(),
-                                    contentDescription = "GitHub Stars",
-                                    modifier = Modifier.size(16.dp),
-                                    tint = MaterialTheme.colorScheme.onSurface
-                                )
-                                Icon(
-                                    imageVector = Icons.Filled.Star,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp),
-                                    tint = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = "$stars",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                        }
-                    }
-
                     // Models Button
                     IconButton(onClick = onNavigateToModels) {
                         Icon(
@@ -236,17 +186,6 @@ fun HomeScreen(
                         )
                     }
 
-                    // Go Premium button (only for free users)
-                    if (!isPremium) {
-                        IconButton(onClick = onNavigateToPremium) {
-                            Icon(
-                                imageVector = Icons.Default.WorkspacePremium,
-                                contentDescription = stringResource(R.string.premium_go_premium),
-                                tint = Color(0xFFFFD700)
-                            )
-                        }
-                    }
-                    
                     // Settings Button
                     IconButton(onClick = onNavigateToSettings) {
                         Icon(
@@ -323,11 +262,8 @@ fun HomeScreen(
                         feature = aiChatFeature,
                         cardHeight = heroHeight,
                         compact = compactCards,
-                        isLocked = !isPremium && aiChatFeature.route in PREMIUM_ROUTES,
-                        onClick = {
-                            val isLocked = !isPremium && aiChatFeature.route in PREMIUM_ROUTES
-                            if (isLocked) onNavigateToPremium() else onNavigateToFeature(aiChatFeature.route)
-                        }
+                        isLocked = false,
+                        onClick = { onNavigateToFeature(aiChatFeature.route) }
                     )
                 }
 
@@ -345,16 +281,13 @@ fun HomeScreen(
                         toolsFeatures.chunked(toolsColumns).forEach { rowFeatures ->
                             Row(horizontalArrangement = Arrangement.spacedBy(rowSpacing), modifier = Modifier.fillMaxWidth()) {
                                 rowFeatures.forEach { feature ->
-                                    val isLocked = !isPremium && feature.route in PREMIUM_ROUTES
                                     Box(modifier = Modifier.weight(1f)) {
                                         SmallFeatureCard(
                                             feature = feature,
                                             cardHeight = featureCardHeight,
                                             compact = compactCards,
-                                            isLocked = isLocked,
-                                            onClick = {
-                                                if (isLocked) onNavigateToPremium() else onNavigateToFeature(feature.route)
-                                            }
+                                            isLocked = false,
+                                            onClick = { onNavigateToFeature(feature.route) }
                                         )
                                     }
                                 }
@@ -363,12 +296,6 @@ fun HomeScreen(
                                 }
                             }
                         }
-                    }
-                }
-
-                if (!isPremium && !isLandscapeLayout) {
-                    item {
-                        BannerAd(modifier = Modifier.fillMaxWidth())
                     }
                 }
 
@@ -754,5 +681,3 @@ fun rememberGithubIcon(): ImageVector {
         }.build()
     }
 }
-
-

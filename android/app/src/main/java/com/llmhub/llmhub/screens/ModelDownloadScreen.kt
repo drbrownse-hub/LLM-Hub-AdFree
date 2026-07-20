@@ -100,15 +100,10 @@ private fun shouldShowNpuBadge(model: LLMModel): Boolean {
 @Composable
 fun ModelDownloadScreen(
     onNavigateBack: () -> Unit = {},
-    onNavigateToPremium: () -> Unit = {},
     viewModel: ModelDownloadViewModel? = null
 ) {
     val context = LocalContext.current
     val activity = context as ComponentActivity
-
-    // Check premium status
-    val isPremium by (context.applicationContext as LlmHubApplication)
-        .billingManager.isPremium.collectAsState(initial = false)
 
     // Use activity-scoped ViewModel to ensure downloads persist across navigation
     val downloadViewModel = viewModel ?: ViewModelProvider(
@@ -194,14 +189,13 @@ fun ModelDownloadScreen(
         floatingActionButton = {
             FloatingActionButton(
                 onClick = {
-                    if (isPremium) showImportDialog = true
-                    else onNavigateToPremium()
+                    showImportDialog = true
                 },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             ) {
                 Icon(
-                    imageVector = if (isPremium) Icons.Default.Add else Icons.Default.Lock,
+                    imageVector = Icons.Default.Add,
                     contentDescription = stringResource(R.string.import_external_model)
                 )
             }

@@ -41,8 +41,6 @@ import com.llmhub.llmhub.ui.components.StatusChip
 import com.llmhub.llmhub.ui.components.SectionHeader
 import com.llmhub.llmhub.viewmodels.ChatViewModel
 import com.llmhub.llmhub.viewmodels.ChatViewModelFactory
-import com.llmhub.llmhub.LlmHubApplication
-import com.llmhub.llmhub.ads.BannerAd
 import kotlinx.coroutines.launch
 import android.util.Log
 
@@ -110,9 +108,6 @@ fun ChatScreen(
     // Embedding state
     val isEmbeddingEnabled by viewModel.isEmbeddingEnabled.collectAsState()
 
-    // Premium status and web search badge
-    val appIsPremiumForSearch = (context.applicationContext as? LlmHubApplication)
-        ?.billingManager?.isPremium?.collectAsState(initial = false)?.value ?: false
     val isWebSearchEnabled by viewModel.isWebSearchEnabled.collectAsState()
     
     // TTS Service - use ViewModel's TTS service (same instance for auto-readout and manual)
@@ -417,11 +412,6 @@ fun ChatScreen(
                     }
                 }
 
-                // Banner ad for free users — sits above the message input
-                if (!appIsPremiumForSearch) {
-                    BannerAd(modifier = Modifier.fillMaxWidth())
-                }
-
                 // Message input
                 Box(modifier = Modifier.imePadding()) {
                 MessageInput(
@@ -456,9 +446,7 @@ fun ChatScreen(
                         editedPromptText = ""
                     },
                     isWebSearchEnabled = isWebSearchEnabled,
-                    onToggleWebSearch = if (appIsPremiumForSearch) {
-                        { viewModel.toggleWebSearch() }
-                    } else null
+                    onToggleWebSearch = { viewModel.toggleWebSearch() }
                 )
                 }
             }
