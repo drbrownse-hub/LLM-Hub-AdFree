@@ -1,0 +1,49 @@
+name: Release APK
+
+on:
+  pull_request:
+    branches: [main]
+    types: [closed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-apk-main
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-java@7a445eeecc264f7c8f9efb1f57b1a051f2a3120 # v4.7.1
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@017a9effdb900e5b5b2fddfb590a105619dca3c3 # v4.4.2
+      - name: Verify and build release APK
+        run: ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
+      - name: Create release metadata
+        id: release
+        working-directory: .
+        run: |
+          tag="v$(date -u +%Y.%m.%d).${GITHUB_RUN_NUMBER}"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+      - name: Publish GitHub Release
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.release.outputs.tag }}" \
+            android/app/build/outputs/apk/release/app-release.apk \
+            --target "$GITHUB_SHA" \
+            --title "LLM Hub AdFree ${{ steps.release.outputs.tag }}" \
+            --notes "Automated release from merged PR #${{ github.event.pull_request.number }}. The APK uses the repository's current debug signing configuration and is intended for testing."
