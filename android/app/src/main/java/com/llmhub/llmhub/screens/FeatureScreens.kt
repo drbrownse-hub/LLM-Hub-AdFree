@@ -34,10 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.activity.ComponentActivity
 import coil.compose.AsyncImage
-import com.llmhub.llmhub.LlmHubApplication
-import com.llmhub.llmhub.ads.BannerAd
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.components.ModelSelectorCard
 import com.llmhub.llmhub.components.SelectableMarkdownText
@@ -219,7 +216,6 @@ fun TranslatorScreen(
     viewModel: TranslatorViewModel = viewModel()
 ) {
     val context = LocalContext.current
-    val isPremium by (context.applicationContext as LlmHubApplication).billingManager.isPremium.collectAsState(initial = false)
     val coroutineScope = rememberCoroutineScope()
     val keyboard = LocalSoftwareKeyboardController.current
     
@@ -1372,9 +1368,6 @@ fun TranslatorScreen(
                     color = MaterialTheme.colorScheme.surface
                 ) {
                     Column {
-                    if (!isPremium) {
-                        BannerAd(modifier = Modifier.fillMaxWidth())
-                    }
                     if (isTranslating) {
                         // Show Cancel button while translating
                         OutlinedButton(
@@ -1456,7 +1449,6 @@ fun TranscriberScreen(
     
     // Audio recording components (same as Translator)
     val context = LocalContext.current
-    val isPremium by (context.applicationContext as LlmHubApplication).billingManager.isPremium.collectAsState(initial = false)
     val coroutineScope = rememberCoroutineScope()
     val audioService = remember { AudioInputService(context) }
     var recordedAudioData by remember { mutableStateOf<ByteArray?>(null) }
@@ -1909,9 +1901,6 @@ fun TranscriberScreen(
                     color = MaterialTheme.colorScheme.surface
                 ) {
                     Column {
-                    if (!isPremium) {
-                        BannerAd(modifier = Modifier.fillMaxWidth())
-                    }
                     if (isTranscribing) {
                         // Show Cancel button while transcribing
                         OutlinedButton(
@@ -2002,9 +1991,6 @@ fun ScamDetectorScreen(
     viewModel: com.llmhub.llmhub.viewmodels.ScamDetectorViewModel = viewModel()
 ) {
     val context = LocalContext.current
-    val activity = context as ComponentActivity
-    val isPremium by (context.applicationContext as LlmHubApplication).billingManager.isPremium.collectAsState(initial = false)
-    val rewardedAdManager = remember { (context.applicationContext as LlmHubApplication).rewardedAdManager }
     val keyboard = LocalSoftwareKeyboardController.current
     val clipboardManager = LocalClipboardManager.current
     val coroutineScope = rememberCoroutineScope()
@@ -2116,11 +2102,7 @@ fun ScamDetectorScreen(
                     onModelSelected = { viewModel.selectModel(it) },
                     onBackendSelected = { backend, deviceId -> viewModel.selectBackend(backend, deviceId) },
                     onLoadModel = {
-                        if (isPremium) {
-                            viewModel.loadModel()
-                        } else {
-                            rewardedAdManager.showAdOrGrant(activity) { viewModel.loadModel() }
-                        }
+                        viewModel.loadModel()
                     },
                     onUnloadModel = { viewModel.unloadModel() },
                     filterMultimodalOnly = false
@@ -2550,9 +2532,6 @@ fun ScamDetectorScreen(
                     color = MaterialTheme.colorScheme.surface
                 ) {
                     Column {
-                    if (!isPremium) {
-                        BannerAd(modifier = Modifier.fillMaxWidth())
-                    }
                     if (isAnalyzing) {
                         FilledTonalButton(
                             onClick = { viewModel.cancelAnalysis() },
@@ -2634,5 +2613,4 @@ private fun TranscriptionCard(
         }
     }
 }
-
 

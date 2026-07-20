@@ -26,8 +26,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.llmhub.llmhub.LlmHubApplication
-import com.llmhub.llmhub.ads.BannerAd
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.components.ModelSelectorCard
 import com.llmhub.llmhub.components.ThinkingAwareResultContent
@@ -44,7 +42,6 @@ fun WritingAidScreen(
     viewModel: WritingAidViewModel = viewModel()
 ) {
     val context = LocalContext.current
-    val isPremium by (context.applicationContext as LlmHubApplication).billingManager.isPremium.collectAsState(initial = false)
     val keyboard = LocalSoftwareKeyboardController.current
     val clipboardManager = LocalClipboardManager.current
     
@@ -517,9 +514,6 @@ fun WritingAidScreen(
                 color = MaterialTheme.colorScheme.surface
             ) {
                 Column {
-                if (!isPremium) {
-                    BannerAd(modifier = Modifier.fillMaxWidth())
-                }
                 if (isProcessing) {
                     // Show Cancel button while processing
                     OutlinedButton(

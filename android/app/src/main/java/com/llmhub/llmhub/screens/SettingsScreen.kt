@@ -42,7 +42,6 @@ import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.runtime.rememberCoroutineScope
 import android.net.Uri
-import com.llmhub.llmhub.ads.ConsentManager
 import com.llmhub.llmhub.embedding.RagServiceManager
 import com.llmhub.llmhub.utils.FileUtils
 import com.llmhub.llmhub.R
@@ -61,7 +60,6 @@ fun SettingsScreen(
     onNavigateToModels: () -> Unit,
     onNavigateToAbout: () -> Unit,
     onNavigateToTerms: () -> Unit,
-    onNavigateToPremium: () -> Unit = {},
     themeViewModel: ThemeViewModel = viewModel()
 ) {
     val uriHandler = LocalUriHandler.current
@@ -76,8 +74,6 @@ fun SettingsScreen(
     val selectedEmbeddingModel by themeViewModel.selectedEmbeddingModel.collectAsState()
     val currentLanguage by themeViewModel.appLanguage.collectAsState()
     val autoReadoutEnabled by themeViewModel.autoReadoutEnabled.collectAsState()
-    val isPremium by (context.applicationContext as com.llmhub.llmhub.LlmHubApplication)
-        .billingManager.isPremium.collectAsState(initial = false)
 
     Scaffold(
         topBar = {
@@ -140,8 +136,7 @@ fun SettingsScreen(
                         Icon(
                             Icons.Default.Storage,
                             contentDescription = null,
-                            tint = if (isPremium) MaterialTheme.colorScheme.onSurfaceVariant
-                                   else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(24.dp)
                         )
 
@@ -154,31 +149,18 @@ fun SettingsScreen(
                                 Text(
                                     text = stringResource(R.string.memory),
                                     style = MaterialTheme.typography.bodyLarge,
-                                    color = if (isPremium) MaterialTheme.colorScheme.onSurface
-                                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
-                                if (!isPremium) {
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Icon(
-                                        Icons.Default.Lock,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(14.dp),
-                                        tint = Color(0xFFFFD700)
-                                    )
-                                }
                             }
                             Text(
-                                text = if (!isPremium) stringResource(R.string.premium_tap_to_unlock)
-                                       else if (memoryEnabled) stringResource(R.string.memory_description_enabled)
+                                text = if (memoryEnabled) stringResource(R.string.memory_description_enabled)
                                        else stringResource(R.string.memory_requires_rag),
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = if (isPremium) MaterialTheme.colorScheme.onSurfaceVariant
-                                        else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
 
-                        if (isPremium) {
-                            Switch(
+                        Switch(
                                 checked = memoryEnabled,
                                 onCheckedChange = { enabled ->
                                     // Only allow enabling if embeddings/RAG are enabled AND an embedding model is selected
@@ -244,14 +226,6 @@ fun SettingsScreen(
                                 },
                                 enabled = embeddingEnabled && !selectedEmbeddingModel.isNullOrBlank()
                             )
-                        } else {
-                            TextButton(onClick = onNavigateToPremium) {
-                                Text(
-                                    stringResource(R.string.premium_go_premium),
-                                    color = Color(0xFFFFD700)
-                                )
-                            }
-                        }
                     }
 
                     // Auto Readout toggle (Premium feature)
@@ -264,8 +238,7 @@ fun SettingsScreen(
                         Icon(
                             Icons.Default.VolumeUp,
                             contentDescription = null,
-                            tint = if (isPremium) MaterialTheme.colorScheme.onSurfaceVariant
-                                   else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(24.dp)
                         )
 
@@ -278,45 +251,22 @@ fun SettingsScreen(
                                 Text(
                                     text = stringResource(R.string.auto_readout),
                                     style = MaterialTheme.typography.bodyLarge,
-                                    color = if (isPremium) MaterialTheme.colorScheme.onSurface
-                                            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
-                                if (!isPremium) {
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Icon(
-                                        Icons.Default.Lock,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(14.dp),
-                                        tint = Color(0xFFFFD700)
-                                    )
-                                }
                             }
                             Text(
-                                text = if (isPremium)
-                                    stringResource(R.string.auto_readout_description)
-                                else
-                                    stringResource(R.string.premium_tap_to_unlock),
+                                text = stringResource(R.string.auto_readout_description),
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = if (isPremium) MaterialTheme.colorScheme.onSurfaceVariant
-                                        else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
 
-                        if (isPremium) {
-                            Switch(
+                        Switch(
                                 checked = autoReadoutEnabled,
                                 onCheckedChange = { enabled ->
                                     themeViewModel.setAutoReadoutEnabled(enabled)
                                 }
                             )
-                        } else {
-                            TextButton(onClick = onNavigateToPremium) {
-                                Text(
-                                    stringResource(R.string.premium_go_premium),
-                                    color = Color(0xFFFFD700)
-                                )
-                            }
-                        }
                     }
 
                     // Memory manager: allow paste/upload when memory is enabled
@@ -802,16 +752,6 @@ fun SettingsScreen(
                         onClick = onNavigateToTerms
                     )
 
-                    // Privacy & Ads — shows AdMob consent form (visible to all users)
-                    val activity = context as? androidx.activity.ComponentActivity
-                    SettingsItem(
-                        icon = Icons.Default.PrivacyTip,
-                        title = stringResource(R.string.privacy_ads_title),
-                        subtitle = stringResource(R.string.privacy_ads_subtitle),
-                        onClick = {
-                            activity?.let { ConsentManager.showPrivacyOptionsForm(it) }
-                        }
-                    )
                 }
             }
 
