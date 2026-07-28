@@ -28,7 +28,7 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     case turkish = "tr"
     case ukrainian = "uk"
     case vietnamese = "vi"
-    case chinese = "zh"
+    case chineseTraditional = "zh-TW"
 
     var id: String { rawValue }
 
@@ -55,7 +55,7 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         case .turkish: return "language_turkish"
         case .ukrainian: return "language_ukrainian"
         case .vietnamese: return "language_vietnamese"
-        case .chinese: return "language_chinese"
+        case .chineseTraditional: return "language_chinese"
         }
     }
 
@@ -395,8 +395,8 @@ final class OnDeviceTtsManager: NSObject, ObservableObject, AVSpeechSynthesizerD
             return ["uk-UA", "uk"]
         case .vietnamese:
             return ["vi-VN", "vi"]
-        case .chinese:
-            return ["zh-CN", "zh-TW", "zh-HK", "zh"]
+        case .chineseTraditional:
+            return ["zh-TW", "zh-HK", "zh-Hant", "zh-Hant-TW"]
         }
     }
 
@@ -439,10 +439,10 @@ final class OnDeviceTtsManager: NSObject, ObservableObject, AVSpeechSynthesizerD
             return ["tr-TR", "tr"]
         case .ukrainian:
             return ["uk-UA", "uk"]
-        case .simplifiedChinese:
-            return ["zh-CN", "zh"]
         case .traditionalChinese:
-            return ["zh-TW", "zh-HK", "zh"]
+            return ["zh-TW", "zh-HK", "zh-Hant"]
+        case .simplifiedChinese:
+            return []
         default:
             let raw = dominantLanguage.rawValue
             return raw.isEmpty ? [] : [raw]

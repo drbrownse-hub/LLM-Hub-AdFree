@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">LLM Hub</string>
     <string name="ok">được</string>
@@ -71,7 +72,7 @@
     <string name="ai_thinking">AI đang suy nghĩ...</string>
     <string name="thinking_label">Suy nghĩ</string>
     <string name="thinking_tokens">Suy nghĩ (%1$dmã thông báo)</string>
-    <string name="version_number">Phiên bản 3.8.5</string>
+    <string name="version_number">Phiên bản 4.0.0</string>
     <string name="app_version">Phiên bản ứng dụng</string>
     <string name="terms_of_service">Điều khoản dịch vụ</string>
     <string name="tos_last_updated">Cập nhật lần cuối: Ngày 22 tháng 6 năm 2026</string>
@@ -205,8 +206,8 @@
     <string name="dialog_delete_all_chats_message">Thao tác này sẽ xóa vĩnh viễn tất cả lịch sử cuộc trò chuyện. Không thể hoàn tác hành động này.</string>
     <string name="dialog_delete_chat_title">Xóa cuộc trò chuyện?</string>
     <string name="dialog_delete_chat_message">Xóa cuộc trò chuyện \"%1$s\"?</string>
-    <string name="dialog_delete_creator_title">Xóa người sáng tạo?</string>
-    <string name="dialog_delete_creator_message">Xóa người sáng tạo \"%1$s\"?</string>
+    <string name="dialog_delete_creator_title">Xóa creAItor?</string>
+    <string name="dialog_delete_creator_message">Xóa creAItor "%1"?</string>
     <string name="action_delete_all">Xóa tất cả</string>
     <string name="action_delete">Xóa</string>
     <string name="action_rename">Đổi tên</string>
@@ -387,9 +388,9 @@
     <string name="ready_to_use">Sẵn sàng sử dụng</string>
     <string name="unsupported_file_format">Định dạng tệp không được hỗ trợ. Vui lòng chọn tệp .task, .litertlm hoặc .zip.</string>
     <string name="download_models_from_litert_community">Bạn có thể tải xuống các mô hình LLM tương thích từ:</string>
-    <string name="litert_community_link">Cộng đồng LiteRT ôm mặt</string>
+    <string name="litert_community_link">Cộng đồng LiteRT trên Hugging Face</string>
     <string name="download_image_models_from">Bạn có thể tải xuống các mẫu hình ảnh tương thích từ:</string>
-    <string name="sd_models_link">Mô hình khuếch tán ổn định trên khuôn mặt ôm</string>
+    <string name="sd_models_link">Mô hình Stable Diffusion trên Hugging Face</string>
     <string name="supports_npu">Hỗ trợ NPU</string>
     <string name="import_model_warning">⚠️ Quan trọng: Vui lòng đọc README trên HuggingFace của mô hình trước khi nhập. Nhập các khả năng chính xác (hình ảnh, âm thanh, GPU) và kích thước cửa sổ ngữ cảnh như được chỉ định trong tài liệu mô hình. Cài đặt không chính xác có thể khiến mô hình không hoạt động bình thường. Quan trọng: Các mẫu Vision GGUF yêu cầu Máy chiếu Vision (mmproj). Nhập tệp máy chiếu để bật đầu vào hình ảnh.</string>
     <string name="home_welcome">Chào mừng đến với LLM Hub</string>
@@ -408,12 +409,11 @@
     <string name="feature_image_generator_desc">Tạo hình ảnh từ lời nhắc văn bản bằng AI</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">Tạo mã HTML, JavaScript và Python bằng AI</string>
-    <string name="feature_creator_generation">người sáng tạo</string>
+    <string name="feature_creator_generation">creAItors</string>
     <string name="feature_creator_generation_desc">Tạo nhân vật AI tùy chỉnh của riêng bạn</string>
-    <string name="drawer_my_creators">người sáng tạo của tôi</string>
+    <string name="drawer_my_creators">creAItors của tôi</string>
     <string name="premium_title">LLM Hub Premium trọn đời</string>
     <string name="premium_subtitle">Mở khóa trải nghiệm trọn vẹn</string>
-    <string name="premium_feature_no_ads">Không bao giờ có quảng cáo</string>
     <string name="premium_feature_vibe_coder">VibeCoder – Trình tạo mã AI</string>
     <string name="premium_feature_image_gen">Trình tạo hình ảnh – nghệ thuật AI trên thiết bị</string>
     <string name="premium_feature_tts">Tự động đọc văn bản thành giọng nói</string>
@@ -433,8 +433,6 @@
     <string name="premium_restore_success">Đã khôi phục giao dịch mua thành công!</string>
     <string name="premium_restore_nothing">Không tìm thấy giao dịch mua trước đó.</string>
     <string name="premium_go_premium">Đi cao cấp</string>
-    <string name="privacy_ads_title">Quyền riêng tư &amp; Quảng cáo</string>
-    <string name="privacy_ads_subtitle">Quản lý các lựa chọn đồng ý và cá nhân hóa quảng cáo của bạn</string>
     <string name="vibe_coder_title">Vibecode</string>
     <string name="vibe_coder_prompt_label">Bạn muốn viết mã gì?</string>
     <string name="vibe_coder_prompt_hint">Mô tả mã bạn muốn tạo...</string>
@@ -488,7 +486,7 @@
     <string name="vibe_coder_no_file_selected_error">Không có tập tin nào được chọn. Trước tiên, hãy tạo/mở tệp từ thư mục không gian làm việc.</string>
     <string name="vibe_coder_delete_file_error">Không xóa được tập tin</string>
     <string name="vibe_coder_autosave_failed">Tự động lưu không thành công. Nhấn lưu lại hoặc mở lại tệp.</string>
-    <string name="creator_screen_title">người sáng tạo mới</string>
+    <string name="creator_screen_title">creAItor mới</string>
     <string name="creator_bring_to_life">Mang AI vào cuộc sống</string>
     <string name="creator_description">Bạn có khả năng biến người sáng tạo AI tùy chỉnh thành hiện thực. Chỉ cần mô tả cách người sáng tạo của bạn sẽ phản hồi bất kỳ thông tin đầu vào, yêu cầu hoặc ý tưởng nào. Sau khi chúng tôi tạo creAItor cho bạn, bạn sẽ có thể sử dụng nó trong cuộc trò chuyện.</string>
     <string name="creator_prompt_label">Hãy mô tả người sáng tạo ra bạn...</string>
@@ -568,8 +566,8 @@
     <string name="image_generator_generate">Tạo Hình Ảnh</string>
     <string name="image_generator_generating">Đang tạo hình ảnh...</string>
     <string name="image_generator_iterations">Bước</string>
-    <string name="image_generator_seed">Hạt giống</string>
-    <string name="image_generator_random_seed">Hạt giống ngẫu nhiên</string>
+    <string name="image_generator_seed">Seed</string>
+    <string name="image_generator_random_seed">Seed ngẫu nhiên</string>
     <string name="image_generator_save">Lưu hình ảnh</string>
     <string name="image_generator_download_model">Tải xuống mẫu đầu tiên</string>
     <string name="image_generator_download_model_desc">Tải xuống mô hình Thực tế tuyệt đối (NPU hoặc CPU) từ màn hình Mô hình để bắt đầu tạo hình ảnh</string>
@@ -787,4 +785,41 @@
     <string name="gemma_voice_option">Gemma</string>
     <string name="llm_model_backend">Phần cuối của mô hình LLM</string>
     <string name="asr_model_backend">Phần cuối ASR</string>
+    <!-- Agent Feature -->
+    <string name="feature_agent">Tác nhân</string>
+    <string name="feature_agent_desc">Trợ lý AI với công cụ và hành động</string>
+    <string name="premium_feature_agent">Tác nhân – AI với công cụ và hành động thiết bị</string>
+    <string name="agent_title">Tác nhân</string>
+    <string name="agent_subtitle">Hỏi tôi bất cứ điều gì — tôi có thể tìm kiếm, bản đồ, lịch và nhiều hơn</string>
+    <string name="agent_input_placeholder">Hỏi tác nhân của bạn…</string>
+    <string name="agent_voice_mode_system">Hệ thống</string>
+    <string name="agent_voice_mode_whisper">Whisper</string>
+    <string name="agent_voice_mode_gemma">Gemma</string>
+    <string name="agent_tool_running">Đang chạy: %1$s</string>
+    <string name="agent_tool_success">Xong</string>
+    <string name="agent_tool_failed">Thất bại</string>
+    <string name="agent_tool_confirm_title">Cho phép hành động?</string>
+    <string name="agent_tool_confirm_body">Tác nhân muốn: %1$s</string>
+    <string name="agent_tool_approve">Cho phép</string>
+    <string name="agent_tool_deny">Từ chối</string>
+    <string name="agent_no_model">Vui lòng tải mô hình để sử dụng Tác nhân</string>
+    <string name="agent_map_expand">Xem bản đồ đầy đủ</string>
+    <string name="agent_settings_voice_mode">Chế độ nhập giọng nói</string>
+    <string name="agent_settings_tools">Công cụ được bật</string>
+    <string name="agent_termux_toggle">Bật lệnh Termux (nâng cao)</string>
+    <string name="agent_termux_confirm">Chạy lệnh: %1$s</string>
+    <string name="agent_calendar_confirm">Tạo sự kiện: %1$s</string>
+    <string name="agent_shortcut_confirm">Chạy phím tắt: %1$s</string>
+    <string name="agent_welcome_message">Xin chào! Tôi là Đại lý AI của bạn. Tôi có thể tìm kiếm trên web, hiển thị bản đồ, quản lý sự kiện lịch, kiểm tra thời tiết, đặt báo thức, gửi tin nhắn và tính toán hash. Tôi có thể giúp gì cho bạn hôm nay?</string>
+    <string name="agent_no_model_android">Vui lòng tải xuống mô hình Gemma 4 E2/4B trước để sử dụng Đại lý</string>
+    <string name="agent_no_model_ios">Vui lòng tải xuống mô hình trước để sử dụng Đại lý</string>
+    <string name="open_maps">Mở bản đồ</string>
+    <string name="agent_processing_tool">Tác nhân đang xử lý công cụ...</string>
+    <string name="agent_termux_guide_title">Hướng dẫn thiết lập Termux</string>
+    <string name="agent_termux_guide_desc">Trong Termux, bật quyền thực thi ứng dụng bên thứ ba:</string>
+    <string name="agent_termux_cmd_copied">Đã sao chép lệnh vào bộ nhớ tạm</string>
+    <string name="agent_termux_pending_approval">Yêu cầu phê duyệt</string>
+    <string name="agent_termux_run_cmd">Chạy lệnh</string>
+    <string name="agent_termux_cancel_cmd">Hủy</string>
+    <string name="agent_termux_cancelled">Đã hủy bởi người dùng</string>
 </resources>

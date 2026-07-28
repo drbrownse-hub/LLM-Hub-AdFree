@@ -34,7 +34,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.activity.ComponentActivity
 import coil.compose.AsyncImage
+import com.llmhub.llmhub.LlmHubApplication
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.components.ModelSelectorCard
 import com.llmhub.llmhub.components.SelectableMarkdownText
@@ -2101,9 +2103,7 @@ fun ScamDetectorScreen(
                     isModelLoaded = isModelLoaded,
                     onModelSelected = { viewModel.selectModel(it) },
                     onBackendSelected = { backend, deviceId -> viewModel.selectBackend(backend, deviceId) },
-                    onLoadModel = {
-                        viewModel.loadModel()
-                    },
+                    onLoadModel = { viewModel.loadModel() },
                     onUnloadModel = { viewModel.unloadModel() },
                     filterMultimodalOnly = false
                 )
@@ -2613,4 +2613,3 @@ private fun TranscriptionCard(
         }
     }
 }
-

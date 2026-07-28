@@ -16,14 +16,14 @@ import ImageIO
 
 // MARK: - Web Search Service
 
-private struct WebSearchResult {
+struct WebSearchResult {
     let title: String
     let snippet: String
     let url: String
     let source: String
 }
 
-private struct URLReaderResult {
+struct URLReaderResult {
     let title: String
     let url: String
     let text: String
@@ -31,7 +31,7 @@ private struct URLReaderResult {
     let truncated: Bool
 }
 
-private actor WebSearchService {
+actor WebSearchService {
     static let shared = WebSearchService()
 
     // Firefox mobile UA — same as Android build, avoids DuckDuckGo bot blocks
@@ -1647,9 +1647,6 @@ class ChatViewModel: ObservableObject {
         ragDocumentCount = 0
         objectWillChange.send()
 
-        // Fire interstitial ad (skipped for premium users, every 4th new chat)
-        InterstitialAdManager.shared.onEvent()
-
         // Populate new chat with global memory so RAG search includes it.
         if isMemoryEnabled {
             Task {
@@ -2702,7 +2699,7 @@ private struct MathView: UIViewRepresentable {
     }
 }
 
-private struct MarkdownTableView: View {
+struct MarkdownTableView: View {
     let rawTable: String
 
     var body: some View {
@@ -2754,7 +2751,7 @@ private struct MarkdownTableView: View {
     }
 }
 
-private struct MarkdownMessageText: View {
+struct MarkdownMessageText: View {
     let text: String
 
     var body: some View {
@@ -3127,12 +3124,10 @@ struct ChatScreen: View {
     @EnvironmentObject var settings: AppSettings
     @StateObject private var vm = ChatViewModel()
     @ObservedObject private var ttsManager = OnDeviceTtsManager.shared
-    @ObservedObject private var interstitialManager = InterstitialAdManager.shared
     var onNavigateToSettings: () -> Void
     var onNavigateToModels: () -> Void
     var onNavigateBack: () -> Void
 
-    @State private var showPremiumFromAd = false
     @State private var showDrawer = false
     @State private var showSettings = false
     @State private var copiedMessageId: UUID? = nil
@@ -3499,9 +3494,6 @@ struct ChatScreen: View {
         .onPreferenceChange(AtBottomPreferenceKey.self) { atBottom in
             isAtBottom = atBottom
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            BannerAdContainer()
-        }
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar {
@@ -3547,17 +3539,6 @@ struct ChatScreen: View {
         .sheet(isPresented: $showSettings) {
              ChatSettingsSheet(vm: vm)
                 .environmentObject(settings)
-        }
-        // Show premium upsell after every interstitial ad
-        .sheet(isPresented: $showPremiumFromAd) {
-            PremiumScreen()
-                .environmentObject(settings)
-        }
-        .onChange(of: interstitialManager.showPremiumAfterAd) { _, triggered in
-            if triggered {
-                showPremiumFromAd = true
-                interstitialManager.showPremiumAfterAd = false
-            }
         }
         .fullScreenCover(isPresented: Binding(
             get: { previewImagePath != nil },

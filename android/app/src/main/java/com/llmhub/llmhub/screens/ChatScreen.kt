@@ -41,6 +41,7 @@ import com.llmhub.llmhub.ui.components.StatusChip
 import com.llmhub.llmhub.ui.components.SectionHeader
 import com.llmhub.llmhub.viewmodels.ChatViewModel
 import com.llmhub.llmhub.viewmodels.ChatViewModelFactory
+import com.llmhub.llmhub.LlmHubApplication
 import kotlinx.coroutines.launch
 import android.util.Log
 
@@ -421,7 +422,7 @@ fun ChatScreen(
                         focusManager.clearFocus()
                         viewModel.sendMessage(context, text, attachmentUri, audioData)
                     },
-                    enabled = !isLoading && !isLoadingModel && currentChat != null,
+                    enabled = currentChat != null,
                     supportsAttachments = true, // Enable attachments for all models
                     supportsVision = viewModel.currentModelSupportsVision(), // Only show images for vision models
                     supportsAudio = viewModel.currentModelSupportsAudio(), // Only show audio for audio models
