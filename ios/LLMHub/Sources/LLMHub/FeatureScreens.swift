@@ -16,7 +16,7 @@ import FoundationModels
 import Network
 #endif
 
-private enum WritingAidMode: String, CaseIterable {
+enum WritingAidMode: String, CaseIterable {
     case friendly = "writing_aid_tone_friendly"
     case professional = "writing_aid_tone_professional"
     case concise = "writing_aid_tone_concise"
@@ -41,7 +41,6 @@ private let translatorLanguageEnglishNames: [String: String] = [
     "bg": "Bulgarian",
     "my": "Burmese",
     "ca": "Catalan",
-    "zh-CN": "Chinese (Simplified)",
     "zh-TW": "Chinese (Traditional)",
     "hr": "Croatian",
     "cs": "Czech",
@@ -117,7 +116,6 @@ private let translatorLanguages: [TranslatorLanguage] = [
     TranslatorLanguage(code: "bg", localizationKey: "lang_bulgarian"),
     TranslatorLanguage(code: "my", localizationKey: "lang_burmese"),
     TranslatorLanguage(code: "ca", localizationKey: "lang_catalan"),
-    TranslatorLanguage(code: "zh-CN", localizationKey: "lang_chinese"),
     TranslatorLanguage(code: "zh-TW", localizationKey: "lang_chinese_traditional"),
     TranslatorLanguage(code: "hr", localizationKey: "lang_croatian"),
     TranslatorLanguage(code: "cs", localizationKey: "lang_czech"),
@@ -339,7 +337,8 @@ private func downloadableFeatureModels() -> [AIModel] {
 
     var models = ModelData.allModels().filter { model in
         if model.isDependencyOnly { return false }
-        if model.category == .embedding || model.category == .imageGeneration || model.category == .videoGeneration || model.category == .imageUpscale { return false }
+        if model.category == .embedding || model.category == .asr || model.category == .imageGeneration || model.category == .videoGeneration || model.category == .imageUpscale { return false }
+        if model.name.lowercased().contains("vision projector") || model.name.lowercased().contains("mmproj") || model.name.lowercased().contains("projector") { return false }
 
         guard ModelData.isModelFullyAvailableLocally(model) else { return false }
         return true
@@ -449,7 +448,7 @@ extension View {
     }
 }
 
-private struct FeatureModelSettingsSheet: View {
+struct FeatureModelSettingsSheet: View {
     @EnvironmentObject var settings: AppSettings
     @Binding var selectedModelName: String
     @Binding var maxTokens: Double
@@ -560,6 +559,17 @@ private struct FeatureModelSettingsSheet: View {
                                     )
                                     .padding(.top, 8)
                                 }
+                            }
+
+                            let isThinkingModel = selectedModel?.supportsThinking == true ||
+                                selectedModel?.name.lowercased().contains("gemma-4") == true ||
+                                selectedModel?.name.lowercased().contains("gemma 4") == true ||
+                                selectedModel?.name.lowercased().contains("gemma_4") == true
+
+                            if isThinkingModel {
+                                Toggle(settings.localized("enable_thinking"), isOn: $enableThinking)
+                                    .tint(ApolloPalette.accentStrong)
+                                    .foregroundColor(.white)
                             }
 
                             if selectedModelSupportsVision {
@@ -1295,7 +1305,6 @@ private struct IOS26TranscriberScreen: View {
         .navigationTitle(settings.localized("transcriber_title"))
         .navigationBarTitleDisplayMode(.inline)
         .apolloScreenBackground()
-        .safeAreaInset(edge: .bottom, spacing: 0) { BannerAdContainer() }
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
@@ -1940,7 +1949,6 @@ struct TranscriberScreen: View {
                 .navigationTitle(settings.localized("transcriber_title"))
                 .navigationBarTitleDisplayMode(.inline)
                 .apolloScreenBackground()
-                .safeAreaInset(edge: .bottom, spacing: 0) { BannerAdContainer() }
                 .toolbarBackground(.hidden, for: .navigationBar)
                 .toolbar {
                     ToolbarItem(placement: .navigationBarLeading) {
@@ -2206,7 +2214,6 @@ private struct IOS17VibeVoiceScreen: View {
         .navigationTitle(settings.localized("feature_vibevoice"))
         .navigationBarTitleDisplayMode(.inline)
         .apolloScreenBackground()
-        .safeAreaInset(edge: .bottom, spacing: 0) { BannerAdContainer() }
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
@@ -3173,7 +3180,6 @@ struct WritingAidScreen: View {
         .navigationTitle(settings.localized("writing_aid_title"))
         .navigationBarTitleDisplayMode(.inline)
         .apolloScreenBackground()
-        .safeAreaInset(edge: .bottom, spacing: 0) { BannerAdContainer() }
         .simultaneousGesture(TapGesture().onEnded { dismissKeyboard() })
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar {
@@ -3449,7 +3455,6 @@ struct TranslatorScreen: View {
         .navigationTitle(settings.localized("translator_title"))
         .navigationBarTitleDisplayMode(.inline)
         .apolloScreenBackground()
-        .safeAreaInset(edge: .bottom, spacing: 0) { BannerAdContainer() }
         .simultaneousGesture(TapGesture().onEnded { dismissKeyboard() })
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar {
@@ -4388,7 +4393,6 @@ struct ScamDetectorScreen: View {
         .navigationTitle(settings.localized("scam_detector_title"))
         .navigationBarTitleDisplayMode(.inline)
         .apolloScreenBackground()
-        .safeAreaInset(edge: .bottom, spacing: 0) { BannerAdContainer() }
         .simultaneousGesture(TapGesture().onEnded { dismissKeyboard() })
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar {
@@ -5400,7 +5404,6 @@ struct VibeCoderScreen: View {
         .navigationTitle(settings.localized("vibe_coder_title"))
         .navigationBarTitleDisplayMode(.inline)
         .apolloScreenBackground()
-        .safeAreaInset(edge: .bottom, spacing: 0) { BannerAdContainer() }
         .ignoresSafeArea(.keyboard, edges: .bottom)
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
@@ -6309,7 +6312,6 @@ struct ImageGeneratorScreen: View {
         .navigationTitle(settings.localized("image_generator_title"))
         .navigationBarTitleDisplayMode(.inline)
         .apolloScreenBackground()
-        .safeAreaInset(edge: .bottom, spacing: 0) { BannerAdContainer() }
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {

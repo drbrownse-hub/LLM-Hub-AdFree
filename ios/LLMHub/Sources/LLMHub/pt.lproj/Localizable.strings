@@ -69,7 +69,7 @@
 "ai_thinking" = "A IA está pensando...";
 "thinking_label" = "Pensamento";
 "thinking_tokens" = "Pensamento (%1$d tokens)";
-"version_number" = "Versão 3.8.5";
+"version_number" = "Versão 4.0.0";
 "app_version" = "Versão do App";
 "chat" = "Chat";
 "models" = "Modelos";
@@ -661,7 +661,6 @@
 "gpu_layers_hint" = "Layers offloaded to GPU/NPU. 0 = CPU only, 999 = all layers";
 "premium_title" = "LLM Hub Premium Vitalício";
 "premium_subtitle" = "Desbloqueie a experiência completa";
-"premium_feature_no_ads" = "Sem anúncios, nunca";
 "premium_feature_vibe_coder" = "VibeCoder – Gerador de código IA";
 "premium_feature_image_gen" = "Gerador de imagens – arte IA no dispositivo";
 "premium_feature_tts" = "Leitura automática texto para fala";
@@ -683,8 +682,6 @@
 "premium_restore_success" = "Compra restaurada com sucesso!";
 "premium_restore_nothing" = "Nenhuma compra anterior encontrada.";
 "premium_go_premium" = "Ir para Premium";
-"privacy_ads_title" = "Privacidade e anúncios";
-"privacy_ads_subtitle" = "Gerencie a personalização de anúncios e suas escolhas de consentimento";
 "export" = "Exportar";
 "home_section_tools" = "Ferramentas";
 "home_section_utilities" = "Utilitários";
@@ -773,3 +770,40 @@
 
 "on_device_ai_engine" = "MOTOR DE IA NO DISPOSITIVO";
 "secure_private" = "SEGURO E PRIVADO";
+"language_chinese_traditional" = "繁體中文";
+
+// MARK: - Agent Feature
+"feature_agent" = "Agente";
+"feature_agent_desc" = "Assistente IA com ferramentas e ações";
+"premium_feature_agent" = "Agente – IA com ferramentas e ações";
+"agent_title" = "Agente";
+"agent_subtitle" = "Pergunte-me qualquer coisa — posso pesquisar, mapear, agendar e mais";
+"agent_input_placeholder" = "Pergunte ao seu agente…";
+"agent_voice_mode_system" = "Sistema";
+"agent_voice_mode_whisper" = "Whisper";
+"agent_voice_mode_gemma" = "Gemma";
+"agent_tool_running" = "Executando: %@";
+"agent_tool_success" = "Concluído";
+"agent_tool_failed" = "Falhou";
+"agent_tool_confirm_title" = "Permitir ação?";
+"agent_tool_confirm_body" = "O agente quer: %@";
+"agent_tool_approve" = "Permitir";
+"agent_tool_deny" = "Negar";
+"agent_no_model" = "Faça download de um modelo para usar o Agente";
+"agent_map_expand" = "Ver mapa completo";
+"agent_settings_voice_mode" = "Modo de entrada de voz";
+"agent_settings_tools" = "Ferramentas ativadas";
+"agent_shortcut_confirm" = "Executar atalho: %@";
+"agent_calendar_confirm" = "Criar evento: %@";
+
+"agent_welcome_message" = "Olá! Sou o seu Agente de IA. Posso pesquisar na web, mostrar mapas, gerir eventos do calendário, ver o tempo, definir alarmes, enviar mensagens e calcular hashes. Como posso ajudar hoje?";
+"agent_no_model_android" = "Faça o download do modelo Gemma 4 E2/4B primeiro para usar o Agente";
+"agent_no_model_ios" = "Faça o download de um modelo primeiro para usar o Agente";
+
+"open_maps" = "Abrir mapas";
+"agent_processing_tool" = "Agente processando ferramenta...";
+
+"premium_feature_vibevoice" = "VibeVoice – IA de voz e fala";
+"premium_feature_vibecoder" = "VibeCode – Criador de código com IA";
+"premium_feature_image_generator" = "Gerador de Imagens – Arte de IA no dispositivo";
+"premium_feature_video_generator" = "Gerador de Vídeo – Criação de vídeo com IA";

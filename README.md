@@ -1,51 +1,8 @@
-# PREFACE
-I am not an android or iOS developer, and I'm not even a developer propper - just an amature with a ChatGPT subscriptions. I can and will verify changes made and app functionality on android, but I won't be able to test iOS perfomance - please create issues if this doesn't work on Apple devices.
-
-This fork was created to make a true privacy first app. Current implementation contains multiple add and tracking libraries used for monetization.
-This fork is non-commercial, I will not distribute it on any store. All rights belong to the original creator.
-# A note on LLM Hub tracking
-## Here's what was found:
-
-1. **Google AdMob on Android**
-
-   * Banner ads
-   * Interstitial ads
-   * Rewarded ads
-
-2. **Google AdMob on iOS**
-
-   * Banner ads
-   * Interstitial ads
-
-3. **Google UMP on Android and iOS**
-
-   * Regional consent handling
-   * Personalized-ad and privacy choices
-   * Consent-status persistence
-
-4. **Android Advertising ID**
-
-   * Explicit `AD_ID` permission
-
-5. **RunAnywhere telemetry on iOS**
-
-   * Persistent device identifier
-   * Device registration
-   * AI usage and performance events
-   * Model and download events
-   * Hardware, battery and system information
-   * Batched HTTP telemetry uploads
-
-6. **Local ad event counters**
-
-   * Interstitial display frequency
-   * Premium-based ad suppression
-
----
-below is the original readme contents
 # LLM Hub 🤖
 
 **LLM Hub** is an open-source mobile app for on-device LLM chat, image generation, and video generation, available for both **Android** and **iOS**. It's optimized for mobile usage (CPU/GPU/NPU acceleration) and supports multiple model formats so you can run powerful models locally and privately.
+
+🌟 **Featured:** Featured by **RunAnywhere** on their website — read the [LLM Hub iOS Case Study](https://www.runanywhere.ai/blog/llm-hub-ios-case-study)!
 
 ## Download
 
@@ -76,6 +33,7 @@ below is the original readme contents
 | Tool | Description |
 |------|-------------|
 | **💬 Chat** | Multi-turn conversations with RAG memory, web search, TTS auto-readout, and multimodal input |
+| **🤖 AI Agent** | **[NEW]** Autonomous device agent with function calling, interactive maps, device tools, and Termux terminal command generation on Android |
 | **🤖 creAItor** | **[NEW]** Design custom AI personas with specialized system prompts (PCTF) in seconds |
 | **💻 Vibe Coder** | **[NEW]** Explain your app idea and watch it be built in real-time with live HTML/JS preview |
 | **✍️ Writing Aid** | Summarize, expand, rewrite, improve grammar, or generate code from descriptions |
@@ -86,6 +44,14 @@ below is the original readme contents
 | **🎙️ Transcriber** | Convert speech to text with on-device processing using Whisper models |
 | **🛡️ Scam Detector** | Analyze messages and images for phishing with risk assessment |
 | **🗣️ VibeVoice** | **[NEW]** Hands-free AI voice chat |
+
+### 🤖 AI Agent & Termux Terminal Command Generation
+The **AI Agent** turns on-device LLMs into autonomous assistants with device function calling capabilities:
+- **Device Actions & Function Calling**: Embedded interactive maps (OpenStreetMap), calendar management, alarm setup, flashlight toggle, SMS & Email composition, cryptographic hashing (SHA-256/MD5), and math calculation.
+- **Termux Command Generation (Android)**: Automatically drafts shell/CLI commands targeting Termux environment execution (`RUN_COMMAND_SERVICE` intent interface).
+- **Interactive Pre-Execution Editing**: Users can inspect and edit AI-generated shell commands before execution.
+- **Live Dark Terminal Container**: Formats and streams live command outputs (`stdout`/`stderr`) in a dark monospace terminal UI block.
+- **AI Error Auto-Correction Loop**: When a shell command fails or encounters permission/syntax errors, the agent automatically feeds the error logs back into the LLM for self-diagnostics and auto-generates fix commands.
 
 ### 🎙️ Supported ASR Models (Android)
 The offline **Transcriber** feature on Android supports on-device Whisper models for high-accuracy local speech-to-text.

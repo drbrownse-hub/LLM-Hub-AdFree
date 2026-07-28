@@ -751,7 +751,6 @@ fun SettingsScreen(
                         subtitle = stringResource(R.string.legal_terms_conditions),
                         onClick = onNavigateToTerms
                     )
-
                 }
             }
 

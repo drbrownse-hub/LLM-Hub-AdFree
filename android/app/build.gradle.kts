@@ -25,13 +25,13 @@ android {
         applicationId = "com.llmhub.llmhub"
         minSdk = 27
         targetSdk = 37
-        versionCode = 130
-        versionName = "3.8.5"
+        versionCode = 133
+        versionName = "4.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         val hfToken: String = localProperties.getProperty("HF_TOKEN", "")
         buildConfigField("String", "HF_TOKEN", "\"$hfToken\"")
-        
+
         // Enable 16KB page size support for Android 15+ compatibility
         // Required for Google Play Store submission starting Nov 1st, 2025
         ndk {
@@ -367,7 +367,7 @@ dependencies {
     implementation("com.github.medavox:IPA-Transcribers:v0.2")
 
     // GenieX SDK for GGUF model support (LLM/VLM inference on CPU/GPU/NPU)
-    implementation(files("libs/geniex-android-0.3.14.aar"))
+    implementation(files("libs/geniex-android-0.3.17.aar"))
 
     // WhisperKit for fast on-device ASR (TFLite + QNN NPU acceleration)
     implementation("com.argmaxinc:whisperkit:0.3.3")
@@ -377,6 +377,12 @@ dependencies {
     // Play Core for asset pack access at runtime
     implementation("com.google.android.play:asset-delivery:2.2.2")
     implementation("com.google.android.play:asset-delivery-ktx:2.2.2")
+
+    // OpenStreetMap (osmdroid) — in-app map view for Agent feature, no API key required
+    implementation(libs.osmdroid)
+
+
+
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
@@ -388,7 +394,7 @@ dependencies {
 }
 
 // ── Extract QNN HTP .so files from GenieX AAR into geniex_npu_pack ──────────────
-// GenieX 0.3.12 bundles ~175 MB of QNN HTP runtime libs (libQnn*, libPlatformValidator,
+// GenieX 0.3.17 bundles ~175 MB of QNN HTP runtime libs (libQnn*, libPlatformValidator,
 // libCalculator, libhta*) in its jni/arm64-v8a/ folder. We extract them into the
 // geniex_npu_pack asset pack source directory so Play Asset Delivery can serve them
 // at install time. This keeps the base module well under Play Store's 200 MB limit.
@@ -401,7 +407,7 @@ val geniexAarConfig by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
 }
-dependencies { geniexAarConfig(files("libs/geniex-android-0.3.14.aar")) }
+dependencies { geniexAarConfig(files("libs/geniex-android-0.3.17.aar")) }
 
 val npuPackAssetsDir = rootProject.file("geniex_npu_pack/src/main/assets/npu")
 

@@ -45,6 +45,7 @@ sealed class Screen(val route: String) {
     object About : Screen("about")
     object Terms : Screen("terms")
     object CreatorGeneration : Screen("creator_generation")
+    object Agent : Screen("agent")
 }
 
 @Composable
@@ -64,7 +65,6 @@ fun LlmHubNavigation(
     val isOnChatRoute = currentRoute == Screen.Chat.route
     var wasOnChatRoute by remember { mutableStateOf(isOnChatRoute) }
     val context = LocalContext.current
-
     LaunchedEffect(isOnChatRoute) {
         if (wasOnChatRoute && !isOnChatRoute) {
             (context.applicationContext as? LlmHubApplication)?.inferenceService?.unloadModel()
@@ -92,6 +92,7 @@ fun LlmHubNavigation(
                         "creator_generation" -> navController.navigate(Screen.CreatorGeneration.route)
                         "vibevoice" -> navController.navigate(Screen.VibeVoice.route)
                         "image_upscale" -> navController.navigate(Screen.ImageUpscale.route)
+                        "agent" -> navController.navigate(Screen.Agent.route)
                     }
                 },
                 onNavigateToSettings = {
@@ -131,6 +132,7 @@ fun LlmHubNavigation(
         ) { backStackEntry ->
             val chatId = backStackEntry.arguments?.getString("chatId") ?: "new"
             val creatorId = backStackEntry.arguments?.getString("creatorId")
+
 
             // We need to pass creatorId to ChatScreen/ViewModel somehow.
             // Since ChatScreen takes a ViewModel, we might need to update ChatScreen signature
@@ -297,5 +299,11 @@ fun LlmHubNavigation(
             )
         }
 
+        composable(Screen.Agent.route) {
+            AgentScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onNavigateToModels = { navController.navigate(Screen.Models.route) }
+            )
+        }
     }
 }

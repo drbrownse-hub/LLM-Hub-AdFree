@@ -35,7 +35,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.repository.GithubRepository
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import androidx.compose.ui.platform.LocalContext
 import com.llmhub.llmhub.data.ThemePreferences
 
@@ -69,7 +68,7 @@ fun HomeScreen(
                 description = R.string.feature_ai_chat_desc,
                 icon = Icons.Filled.Chat,
                 gradient = Pair(Color(0xFF667eea), Color(0xFF764ba2)),
-                darkColor = Color(0xFF5C4DB8),
+                darkColor = Color(0xFF2B225E),
                 route = "chat"
             ),
             FeatureCard(
@@ -143,6 +142,14 @@ fun HomeScreen(
                 gradient = Pair(Color(0xFF7BC6CC), Color(0xFF8A82FB)),
                 darkColor = Color(0xFF263F4A),
                 route = "vibevoice"
+            ),
+            FeatureCard(
+                title = R.string.feature_agent,
+                description = R.string.feature_agent_desc,
+                icon = Icons.Filled.SmartToy,
+                gradient = Pair(Color(0xFFA78BFA), Color(0xFFEC4899)),
+                darkColor = Color(0xFF3B1E54),
+                route = "agent"
             )
         )
     }

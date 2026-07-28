@@ -70,7 +70,7 @@
 "ai_thinking" = "Yapay zeka düşünüyor...";
 "thinking_label" = "Düşünme";
 "thinking_tokens" = "Düşünme (%1$d token)";
-"version_number" = "Sürüm 3.8.5";
+"version_number" = "Sürüm 4.0.0";
 "app_version" = "Uygulama Sürümü";
 "terms_of_service" = "Hizmet Şartları";
 "tos_last_updated" = "Son güncelleme: 16 Temmuz 2025";
@@ -706,7 +706,6 @@
 "gpu_layers_hint" = "Layers offloaded to GPU/NPU. 0 = CPU only, 999 = all layers";
 "premium_title" = "LLM Hub Ömür Boyu Premium";
 "premium_subtitle" = "Tam deneyimin kilidini aç";
-"premium_feature_no_ads" = "Hiç reklam yok";
 "premium_feature_vibe_coder" = "VibeCoder – Yapay Zeka Kod Üreteci";
 "premium_feature_image_gen" = "Görsel Üreteci – Cihazda Yapay Zeka Sanatı";
 "premium_feature_tts" = "Otomatik Metinden Sese Okuma";
@@ -728,8 +727,6 @@
 "premium_restore_success" = "Satın alma başarıyla geri yüklendi!";
 "premium_restore_nothing" = "Önceki satın alma bulunamadı.";
 "premium_go_premium" = "Premium’a Geç";
-"privacy_ads_title" = "Gizlilik ve Reklamlar";
-"privacy_ads_subtitle" = "Reklam kişiselleştirme ve onay tercihlerini yönetin";
 "export" = "Dışa aktar";
 "home_section_tools" = "Araçlar";
 "home_section_utilities" = "Yardımcılar";
@@ -816,3 +813,40 @@
 
 "on_device_ai_engine" = "CİHAZ ÜZERİ YAPAY ZEKA MOTORU";
 "secure_private" = "GÜVENLİ VE ÖZEL";
+"language_chinese_traditional" = "繁體中文";
+
+// MARK: - Agent Feature
+"feature_agent" = "Ajan";
+"feature_agent_desc" = "Araçlı ve etkili AI asistanı";
+"premium_feature_agent" = "Ajan – Cihaz araçları ve eylemleri olan AI";
+"agent_title" = "Ajan";
+"agent_subtitle" = "Bana her şeyi sorabilirsiniz — arama, harita, takvim ve daha fazlasını yapabilirim";
+"agent_input_placeholder" = "Ajanınıza sorun…";
+"agent_voice_mode_system" = "Sistem";
+"agent_voice_mode_whisper" = "Whisper";
+"agent_voice_mode_gemma" = "Gemma";
+"agent_tool_running" = "Çalışıyor: %@";
+"agent_tool_success" = "Tamamlandı";
+"agent_tool_failed" = "Başarısız";
+"agent_tool_confirm_title" = "Eyleme izin verilsin mi?";
+"agent_tool_confirm_body" = "Ajan yapmak istiyor: %@";
+"agent_tool_approve" = "İzin ver";
+"agent_tool_deny" = "Reddet";
+"agent_no_model" = "Ajanı kullanmak için bir model indirin";
+"agent_map_expand" = "Tam haritayı görüntüle";
+"agent_settings_voice_mode" = "Ses giriş modu";
+"agent_settings_tools" = "Etkin araçlar";
+"agent_shortcut_confirm" = "Kısayolu çalıştır: %@";
+"agent_calendar_confirm" = "Etkinlik oluştur: %@";
+
+"agent_welcome_message" = "Merhaba! Ben sizin Yapay Zeka Ajanınızım. Web'de arama yapabilir, haritaları gösterebilir, takvim etkinliklerini yönetebilir, hava durumunu kontrol edebilir, alarmlar kurabilir, mesaj gönderebilir ve hash hesaplayabilirim. Bugün size nasıl yardımcı olabilirim?";
+"agent_no_model_android" = "Ajanı kullanmak için lütfen önce Gemma 4 E2/4B modelini indirin";
+"agent_no_model_ios" = "Ajanı kullanmak için lütfen önce bir model indirin";
+
+"open_maps" = "Haritaları Aç";
+"agent_processing_tool" = "Temsilci aracı işliyor...";
+
+"premium_feature_vibevoice" = "VibeVoice – Ses ve Konuşma AI";
+"premium_feature_vibecoder" = "VibeCode – AI Kod Oluşturucu";
+"premium_feature_image_generator" = "Görsel Oluşturucu – Cihaz İçi AI Sanatı";
+"premium_feature_video_generator" = "Video Oluşturucu – AI Video Oluşturma";

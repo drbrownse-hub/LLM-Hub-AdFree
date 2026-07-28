@@ -1,70 +1,51 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: NIIC <drbrownse@gmail.com>
-Date: Mon, 20 Jul 2026 14:57:42 +0700
+From 925caec7dee9b4a40ea54d282bb170504232cada Mon Sep 17 00:00:00 2001
+From: drbrownse-hub <drbrownse@gmail.com>
+Date: Tue, 28 Jul 2026 13:51:13 +0700
 Subject: [PATCH] feat: remove Android monetization
 
 ---
- android/app/build.gradle.kts                  |    26 +-
+ android/app/build.gradle.kts                  |     7 +-
  android/app/lint-baseline.xml                 | 13325 ++++++++++++++++
- android/app/src/main/AndroidManifest.xml      |     9 +-
- .../java/com/llmhub/llmhub/ads/AdManager.kt   |   160 -
- .../com/llmhub/llmhub/ads/ConsentManager.kt   |    88 -
- .../llmhub/llmhub/billing/BillingManager.kt   |   255 -
+ android/app/src/main/AndroidManifest.xml      |     2 +-
+ .../llmhub/llmhub/billing/BillingManager.kt   |   234 -
  .../llmhub/llmhub/data/ThemePreferences.kt    |    12 -
- .../llmhub/llmhub/llmhub/LlmHubApplication.kt |    19 -
- .../com/llmhub/llmhub/llmhub/MainActivity.kt  |    10 +-
- .../llmhub/navigation/LlmHubNavigation.kt     |    43 +-
- .../com/llmhub/llmhub/screens/ChatScreen.kt   |    14 +-
- .../llmhub/llmhub/screens/FeatureScreens.kt   |    24 +-
- .../com/llmhub/llmhub/screens/HomeScreen.kt   |    85 +-
+ .../llmhub/llmhub/llmhub/LlmHubApplication.kt |     6 -
+ .../llmhub/navigation/LlmHubNavigation.kt     |    37 +-
+ .../com/llmhub/llmhub/screens/ChatScreen.kt   |     7 +-
+ .../llmhub/llmhub/screens/FeatureScreens.kt   |     6 -
+ .../com/llmhub/llmhub/screens/HomeScreen.kt   |    79 +-
  .../llmhub/screens/ModelDownloadScreen.kt     |    10 +-
- .../llmhub/llmhub/screens/PremiumScreen.kt    |   365 -
- .../llmhub/llmhub/screens/SettingsScreen.kt   |    80 +-
- .../llmhub/llmhub/screens/VibeVoiceScreen.kt  |    12 +-
- .../llmhub/llmhub/screens/WritingAidScreen.kt |     6 -
+ .../llmhub/llmhub/screens/PremiumScreen.kt    |   366 -
+ .../llmhub/llmhub/screens/SettingsScreen.kt   |    69 +-
+ .../llmhub/llmhub/screens/VibeVoiceScreen.kt  |     3 +-
+ .../llmhub/llmhub/screens/WritingAidScreen.kt |     1 -
  .../llmhub/llmhub/utils/CodeBlockParser.kt    |     2 +-
  .../llmhub/utils/CodeBlockParserTest.kt       |     8 +-
  .../llmhub/privacy/MonetizationRemovalTest.kt |    34 +
  android/gradle/libs.versions.toml             |     2 +-
  privacy/README.md                             |    68 +
- 23 files changed, 13461 insertions(+), 1196 deletions(-)
+ 20 files changed, 13460 insertions(+), 818 deletions(-)
  create mode 100644 android/app/lint-baseline.xml
- delete mode 100644 android/app/src/main/java/com/llmhub/llmhub/ads/AdManager.kt
- delete mode 100644 android/app/src/main/java/com/llmhub/llmhub/ads/ConsentManager.kt
  delete mode 100644 android/app/src/main/java/com/llmhub/llmhub/billing/BillingManager.kt
  delete mode 100644 android/app/src/main/java/com/llmhub/llmhub/screens/PremiumScreen.kt
  create mode 100644 android/app/src/test/java/com/llmhub/llmhub/privacy/MonetizationRemovalTest.kt
  create mode 100644 privacy/README.md
 
 diff --git a/android/app/build.gradle.kts b/android/app/build.gradle.kts
-index 9754611c..331d59da 100644
+index 3d93bb12..139970bd 100644
 --- a/android/app/build.gradle.kts
 +++ b/android/app/build.gradle.kts
-@@ -31,23 +31,6 @@ android {
+@@ -31,9 +31,6 @@ android {
          testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
          val hfToken: String = localProperties.getProperty("HF_TOKEN", "")
          buildConfigField("String", "HF_TOKEN", "\"$hfToken\"")
 -        val debugPremium: Boolean = localProperties.getProperty("DEBUG_PREMIUM", "false").toBoolean()
 -        buildConfigField("Boolean", "DEBUG_PREMIUM", "$debugPremium")
 -
--        // AdMob IDs — override in local.properties; test IDs are the defaults
--        val admobAppId: String = localProperties.getProperty(
--            "ADMOB_APP_ID", "ca-app-pub-3940256099942544~3347511713")
--        val admobBannerId: String = localProperties.getProperty(
--            "ADMOB_BANNER_ID", "ca-app-pub-3940256099942544/6300978111")
--        val admobInterstitialId: String = localProperties.getProperty(
--            "ADMOB_INTERSTITIAL_ID", "ca-app-pub-3940256099942544/1033173712")
--        val admobRewardedId: String = localProperties.getProperty(
--            "ADMOB_REWARDED_ID", "ca-app-pub-3940256099942544/5224354917")
--        buildConfigField("String", "ADMOB_APP_ID", "\"$admobAppId\"")
--        buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
--        buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitialId\"")
--        buildConfigField("String", "ADMOB_REWARDED_ID", "\"$admobRewardedId\"")
--        manifestPlaceholders["admobAppId"] = admobAppId
-         
+ 
          // Enable 16KB page size support for Android 15+ compatibility
          // Required for Google Play Store submission starting Nov 1st, 2025
-@@ -159,6 +142,7 @@ android {
+@@ -145,6 +142,7 @@ android {
      }
      
      lint {
@@ -72,21 +53,16 @@ index 9754611c..331d59da 100644
          lintConfig = file("lint.xml")
      }
  
-@@ -394,14 +378,6 @@ dependencies {
+@@ -380,9 +378,6 @@ dependencies {
      implementation("com.google.android.play:asset-delivery:2.2.2")
      implementation("com.google.android.play:asset-delivery-ktx:2.2.2")
  
--    // Google Play Billing (IAP)
--    implementation("com.android.billingclient:billing-ktx:7.1.1")
+-    // Google Play Billing (IAP) - updated to latest v9.1.0 (Google Play requirement >= 8.0.0)
+-    implementation("com.android.billingclient:billing-ktx:9.1.0")
 -
--    // AdMob
--    implementation("com.google.android.gms:play-services-ads:23.6.0")
--    // AdMob UMP SDK — EU consent (GDPR) form
--    implementation("com.google.android.ump:user-messaging-platform:3.1.0")
--
-     testImplementation(libs.junit)
-     androidTestImplementation(libs.androidx.junit)
-     androidTestImplementation(libs.androidx.espresso.core)
+     // OpenStreetMap (osmdroid) — in-app map view for Agent feature, no API key required
+     implementation(libs.osmdroid)
+ 
 diff --git a/android/app/lint-baseline.xml b/android/app/lint-baseline.xml
 new file mode 100644
 index 00000000..3770e938
@@ -13419,303 +13395,22 @@ index 00000000..3770e938
 +
 +</issues>
 diff --git a/android/app/src/main/AndroidManifest.xml b/android/app/src/main/AndroidManifest.xml
-index a6451067..fe156586 100644
+index e8080cc0..9b053715 100644
 --- a/android/app/src/main/AndroidManifest.xml
 +++ b/android/app/src/main/AndroidManifest.xml
-@@ -4,8 +4,6 @@
- 
-     <uses-permission android:name="android.permission.INTERNET" />
-     <uses-permission android:name="android.permission.RECORD_AUDIO" />
--    <!-- Required for AdMob on Android 13+ (advertising ID access) -->
--    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
-     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
-     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-@@ -38,11 +36,6 @@
-         <!-- Declare 16 KB page size support for Google Play (required for native libraries) -->
-         <property android:name="android.app.16kb_page_agnostic" android:value="true" />
- 
--        <!-- AdMob App ID (value injected from BuildConfig / manifest placeholder) -->
--        <meta-data
--            android:name="com.google.android.gms.ads.APPLICATION_ID"
--            android:value="${admobAppId}"/>
--        
-         <!-- OpenCL libraries for MediaPipe Image Generator and LiteRT-LM (Android 12+) -->
-         <uses-native-library android:name="libvndksupport.so" android:required="false" />
-         <uses-native-library android:name="libOpenCL.so" android:required="false" />
-@@ -86,4 +79,4 @@
+@@ -111,4 +111,4 @@
          </provider>
      </application>
  
 -</manifest>
 \ No newline at end of file
 +</manifest>
-diff --git a/android/app/src/main/java/com/llmhub/llmhub/ads/AdManager.kt b/android/app/src/main/java/com/llmhub/llmhub/ads/AdManager.kt
-deleted file mode 100644
-index 4e207a46..00000000
---- a/android/app/src/main/java/com/llmhub/llmhub/ads/AdManager.kt
-+++ /dev/null
-@@ -1,160 +0,0 @@
--package com.llmhub.llmhub.ads
--
--import android.app.Activity
--import android.content.Context
--import android.util.Log
--import androidx.compose.runtime.Composable
--import androidx.compose.ui.Modifier
--import androidx.compose.ui.viewinterop.AndroidView
--import com.google.android.gms.ads.*
--import com.google.android.gms.ads.interstitial.InterstitialAd
--import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
--import com.google.android.gms.ads.rewarded.RewardedAd
--import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
--import com.llmhub.llmhub.BuildConfig
--
--/**
-- * Call once from Application.onCreate() to initialise the AdMob SDK.
-- */
--object AdManager {
--    fun initialize(context: Context) {
--        MobileAds.initialize(context)
--    }
--}
--
--/**
-- * A 320×50 banner ad that loads once when first composed.
-- * Only wire this into the UI after confirming the user is not premium.
-- */
--@Composable
--fun BannerAd(modifier: Modifier = Modifier) {
--    AndroidView(
--        modifier = modifier,
--        factory = { context ->
--            AdView(context).apply {
--                setAdSize(AdSize.BANNER)
--                adUnitId = BuildConfig.ADMOB_BANNER_ID
--                loadAd(AdRequest.Builder().build())
--            }
--        }
--        // No update block — ad loads once; avoid wasting impressions on recompositions
--    )
--}
--
--/**
-- * Manages one interstitial slot.
-- * Show the ad every [showEveryN] new-chat events.
-- */
--class InterstitialAdManager(
--    private val context: Context,
--    private val showEveryN: Int = 4
--) {
--    private var interstitialAd: InterstitialAd? = null
--    private var eventCount = 0
--    private val TAG = "InterstitialAdManager"
--
--    init {
--        loadAd()
--    }
--
--    fun loadAd() {
--        InterstitialAd.load(
--            context,
--            BuildConfig.ADMOB_INTERSTITIAL_ID,
--            AdRequest.Builder().build(),
--            object : InterstitialAdLoadCallback() {
--                override fun onAdLoaded(ad: InterstitialAd) {
--                    interstitialAd = ad
--                    Log.d(TAG, "Interstitial loaded")
--                }
--
--                override fun onAdFailedToLoad(error: LoadAdError) {
--                    Log.d(TAG, "Interstitial load failed: ${error.message}")
--                    interstitialAd = null
--                }
--            }
--        )
--    }
--
--    /**
--     * Call this every time the user starts a new chat session.
--     * The ad will be shown on every [showEveryN]th call.
--     */
--    fun onNewChatStarted(activity: Activity) {
--        eventCount++
--        if (eventCount % showEveryN == 0 && interstitialAd != null) {
--            interstitialAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
--                override fun onAdDismissedFullScreenContent() {
--                    interstitialAd = null
--                    loadAd() // pre-load the next one
--                }
--
--                override fun onAdFailedToShowFullScreenContent(error: AdError) {
--                    interstitialAd = null
--                    loadAd()
--                }
--            }
--            interstitialAd?.show(activity)
--        }
--    }
--}
--
--/**
-- * Shows a rewarded ad before granting the requested action.
-- * If no ad is ready yet, [onGranted] is called immediately so the user is never blocked.
-- * Pre-loads the next ad automatically after each show.
-- */
--class RewardedAdManager(private val context: Context) {
--    private var rewardedAd: RewardedAd? = null
--    private val TAG = "RewardedAdManager"
--
--    init {
--        loadAd()
--    }
--
--    fun loadAd() {
--        RewardedAd.load(
--            context,
--            BuildConfig.ADMOB_REWARDED_ID,
--            AdRequest.Builder().build(),
--            object : RewardedAdLoadCallback() {
--                override fun onAdLoaded(ad: RewardedAd) {
--                    rewardedAd = ad
--                    Log.d(TAG, "Rewarded ad loaded")
--                }
--
--                override fun onAdFailedToLoad(error: LoadAdError) {
--                    Log.d(TAG, "Rewarded ad load failed: ${error.message}")
--                    rewardedAd = null
--                }
--            }
--        )
--    }
--
--    /**
--     * Show a rewarded ad then call [onGranted] when the user earns the reward.
--     * If no ad is available, [onGranted] is called immediately (never block the user).
--     */
--    fun showAdOrGrant(activity: Activity, onGranted: () -> Unit) {
--        val ad = rewardedAd
--        if (ad == null) {
--            // No ad ready — grant immediately and try to load for next time
--            onGranted()
--            loadAd()
--            return
--        }
--        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
--            override fun onAdDismissedFullScreenContent() {
--                rewardedAd = null
--                loadAd()
--            }
--
--            override fun onAdFailedToShowFullScreenContent(error: AdError) {
--                rewardedAd = null
--                loadAd()
--                onGranted() // fallback — don't punish user for ad failure
--            }
--        }
--        ad.show(activity) { /* RewardItem */ onGranted() }
--    }
--}
-diff --git a/android/app/src/main/java/com/llmhub/llmhub/ads/ConsentManager.kt b/android/app/src/main/java/com/llmhub/llmhub/ads/ConsentManager.kt
-deleted file mode 100644
-index be989422..00000000
---- a/android/app/src/main/java/com/llmhub/llmhub/ads/ConsentManager.kt
-+++ /dev/null
-@@ -1,88 +0,0 @@
--package com.llmhub.llmhub.ads
--
--import android.app.Activity
--import android.content.Context
--import android.util.Log
--import com.google.android.ump.ConsentDebugSettings
--import com.google.android.ump.ConsentInformation
--import com.google.android.ump.ConsentRequestParameters
--import com.google.android.ump.UserMessagingPlatform
--
--/**
-- * Wraps the AdMob User Messaging Platform (UMP) SDK.
-- *
-- * - Call [requestConsentInfoUpdate] once from MainActivity.onCreate.
-- * - If consent is required and a form is available it is shown automatically.
-- * - Call [showPrivacyOptionsForm] when the user taps "Privacy & Ads" in Settings.
-- */
--object ConsentManager {
--    private const val TAG = "ConsentManager"
--
--    /** True once consent has been gathered (or is not required in this region). */
--    val isConsentGathered: Boolean
--        get() = consentInformation?.consentStatus == ConsentInformation.ConsentStatus.OBTAINED ||
--                consentInformation?.consentStatus == ConsentInformation.ConsentStatus.NOT_REQUIRED
--
--    private var consentInformation: ConsentInformation? = null
--
--    fun requestConsentInfoUpdate(activity: Activity, onComplete: () -> Unit = {}) {
--        val params = ConsentRequestParameters.Builder()
--            .setTagForUnderAgeOfConsent(false)
--            .build()
--
--        val ci = UserMessagingPlatform.getConsentInformation(activity)
--        consentInformation = ci
--
--        ci.requestConsentInfoUpdate(
--            activity,
--            params,
--            {
--                // Success — load and show the form if required
--                if (ci.isConsentFormAvailable) {
--                    loadAndShowFormIfRequired(activity, onComplete)
--                } else {
--                    onComplete()
--                }
--            },
--            { formError ->
--                Log.w(TAG, "Consent info update failed: ${formError.message}")
--                onComplete()
--            }
--        )
--    }
--
--    private fun loadAndShowFormIfRequired(activity: Activity, onComplete: () -> Unit) {
--        UserMessagingPlatform.loadAndShowConsentFormIfRequired(
--            activity,
--            { formError ->
--                if (formError != null) {
--                    Log.w(TAG, "Consent form error: ${formError.message}")
--                }
--                onComplete()
--            }
--        )
--    }
--
--    /**
--     * Show the privacy options form when the user manually taps the Settings entry.
--     * Only works when [ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED].
--     */
--    fun showPrivacyOptionsForm(activity: Activity, onDismiss: () -> Unit = {}) {
--        UserMessagingPlatform.showPrivacyOptionsForm(
--            activity,
--            { formError ->
--                if (formError != null) {
--                    Log.w(TAG, "Privacy options form error: ${formError.message}")
--                }
--                onDismiss()
--            }
--        )
--    }
--
--    /** Whether the privacy options entry point should be shown (GDPR regions). */
--    fun isPrivacyOptionsRequired(context: Context): Boolean {
--        return UserMessagingPlatform.getConsentInformation(context)
--            .privacyOptionsRequirementStatus ==
--            ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
--    }
--}
 diff --git a/android/app/src/main/java/com/llmhub/llmhub/billing/BillingManager.kt b/android/app/src/main/java/com/llmhub/llmhub/billing/BillingManager.kt
 deleted file mode 100644
-index 192c6d8e..00000000
+index 8575164c..00000000
 --- a/android/app/src/main/java/com/llmhub/llmhub/billing/BillingManager.kt
 +++ /dev/null
-@@ -1,255 +0,0 @@
+@@ -1,234 +0,0 @@
 -package com.llmhub.llmhub.billing
 -
 -import android.app.Activity
@@ -13765,6 +13460,7 @@ index 192c6d8e..00000000
 -
 -    private val billingClient = BillingClient.newBuilder(context)
 -        .setListener(purchasesUpdatedListener)
+-        .enableAutoServiceReconnection()
 -        .enablePendingPurchases(
 -            PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()
 -        )
@@ -13845,8 +13541,8 @@ index 192c6d8e..00000000
 -    }
 -
 -    /**
--     * Full server-side restore — always hits Google's servers.
--     * Use this for the manual "Restore Purchase" button so new-device users are covered.
+-     * Full restore from Play Store — queries active purchases.
+-     * Use this for the manual "Restore Purchase" button so users are covered across devices.
 -     * Returns true if premium was found and activated.
 -     */
 -    suspend fun restorePurchasesFromServer(): Boolean {
@@ -13855,35 +13551,13 @@ index 192c6d8e..00000000
 -            connectAndQuery()
 -            delay(3_000)
 -            if (!billingClient.isReady) {
--                Log.w(TAG, "Billing not ready for server restore")
+-                Log.w(TAG, "Billing not ready for restore")
 -                return false
 -            }
 -        }
 -
--        // First try the local cache (fast)
+-        // Query active purchases from Play Billing Client
 -        restorePurchasesInternal()
--        if (_isPremium.value) return true
--
--        // Fall back to server history query — works on new devices with empty local cache
--        val historyParams = QueryPurchaseHistoryParams.newBuilder()
--            .setProductType(BillingClient.ProductType.INAPP)
--            .build()
--
--        val historyResult = billingClient.queryPurchaseHistory(historyParams)
--        if (historyResult.billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
--            val foundInHistory = historyResult.purchaseHistoryRecordList?.any { record ->
--                record.products.contains(PRODUCT_PREMIUM_LIFETIME)
--            } ?: false
--
--            if (foundInHistory) {
--                Log.d(TAG, "Premium found in purchase history — activating")
--                setPremium(true)
--                return true
--            }
--        } else {
--            Log.w(TAG, "queryPurchaseHistory failed: ${historyResult.billingResult.debugMessage}")
--        }
--
 -        return _isPremium.value
 -    }
 -
@@ -14009,81 +13683,35 @@ index 65f7fa8b..bc03e177 100644
          .map { preferences ->
              preferences[GITHUB_STARS_KEY] ?: 0 // Default to 0
 diff --git a/android/app/src/main/java/com/llmhub/llmhub/llmhub/LlmHubApplication.kt b/android/app/src/main/java/com/llmhub/llmhub/llmhub/LlmHubApplication.kt
-index e00eda38..1d783694 100644
+index 06b7dfcf..1d783694 100644
 --- a/android/app/src/main/java/com/llmhub/llmhub/llmhub/LlmHubApplication.kt
 +++ b/android/app/src/main/java/com/llmhub/llmhub/llmhub/LlmHubApplication.kt
-@@ -3,10 +3,6 @@ package com.llmhub.llmhub
+@@ -3,7 +3,6 @@ package com.llmhub.llmhub
  import android.app.Application
  import android.content.Context
  import android.content.res.Configuration
--import com.llmhub.llmhub.ads.AdManager
--import com.llmhub.llmhub.ads.InterstitialAdManager
--import com.llmhub.llmhub.ads.RewardedAdManager
 -import com.llmhub.llmhub.billing.BillingManager
  import com.llmhub.llmhub.data.LlmHubDatabase
  import com.llmhub.llmhub.data.ThemePreferences
  import com.llmhub.llmhub.inference.InferenceService
-@@ -30,25 +26,10 @@ class LlmHubApplication : Application() {
+@@ -27,15 +26,10 @@ class LlmHubApplication : Application() {
      val database by lazy { LlmHubDatabase.getDatabase(this) }
      val chatRepository by lazy { ChatRepository(database.chatDao(), database.messageDao(), database.creatorDao()) }
  
 -    /** Billing manager — lazily constructed, persists for App lifetime. */
 -    val billingManager by lazy { BillingManager(this) }
 -
--    /** Interstitial ad manager — lazily constructed, persists for App lifetime. */
--    val interstitialAdManager by lazy { InterstitialAdManager(this) }
--
--    /** Rewarded ad manager — lazily constructed, persists for App lifetime. */
--    val rewardedAdManager by lazy { RewardedAdManager(this) }
--
      override fun onCreate() {
          super.onCreate()
          // Apply saved language preference or system locale
          applySavedLanguage()
--        // Initialise AdMob SDK
--        AdManager.initialize(this)
--        // Eagerly construct billing & ads managers so they start connecting immediately
+-        // Eagerly construct billing manager so it starts connecting immediately
 -        billingManager
--        interstitialAdManager
--        rewardedAdManager
      }
      
      override fun attachBaseContext(base: Context) {
-diff --git a/android/app/src/main/java/com/llmhub/llmhub/llmhub/MainActivity.kt b/android/app/src/main/java/com/llmhub/llmhub/llmhub/MainActivity.kt
-index 1838d28d..a9c0dfc4 100644
---- a/android/app/src/main/java/com/llmhub/llmhub/llmhub/MainActivity.kt
-+++ b/android/app/src/main/java/com/llmhub/llmhub/llmhub/MainActivity.kt
-@@ -22,7 +22,6 @@ import com.llmhub.llmhub.ui.theme.LlmHubTheme
- import com.llmhub.llmhub.viewmodels.ChatViewModelFactory
- import com.llmhub.llmhub.viewmodels.ThemeViewModel
- import com.llmhub.llmhub.utils.LocaleHelper
--import com.llmhub.llmhub.ads.ConsentManager
- 
- class MainActivity : ComponentActivity() {
-     private lateinit var themeViewModel: ThemeViewModel
-@@ -65,13 +64,6 @@ class MainActivity : ComponentActivity() {
-                 } // CompositionLocalProvider
-             }
-         }
--
--        // Request EU consent AFTER setContent so the window is fully initialised.
--        // Using window.decorView.post ensures the view hierarchy is ready before
--        // the UMP SDK tries to attach its dialog.
--        window.decorView.post {
--            ConsentManager.requestConsentInfoUpdate(this)
--        }
-     }
-     
-     override fun attachBaseContext(newBase: Context) {
-@@ -88,4 +80,4 @@ class MainActivity : ComponentActivity() {
-         
-         super.attachBaseContext(LocaleHelper.setLocale(newBase, savedLanguage))
-     }
--}
-\ No newline at end of file
-+}
 diff --git a/android/app/src/main/java/com/llmhub/llmhub/navigation/LlmHubNavigation.kt b/android/app/src/main/java/com/llmhub/llmhub/navigation/LlmHubNavigation.kt
-index 394f275f..20ab4dfa 100644
+index aecb25c4..ca36fef3 100644
 --- a/android/app/src/main/java/com/llmhub/llmhub/navigation/LlmHubNavigation.kt
 +++ b/android/app/src/main/java/com/llmhub/llmhub/navigation/LlmHubNavigation.kt
 @@ -19,8 +19,6 @@ import com.llmhub.llmhub.LlmHubApplication
@@ -14100,10 +13728,10 @@ index 394f275f..20ab4dfa 100644
      object Terms : Screen("terms")
      object CreatorGeneration : Screen("creator_generation")
 -    object Premium : Screen("premium")
+     object Agent : Screen("agent")
  }
  
- @Composable
-@@ -67,14 +64,6 @@ fun LlmHubNavigation(
+@@ -68,12 +65,6 @@ fun LlmHubNavigation(
      val isOnChatRoute = currentRoute == Screen.Chat.route
      var wasOnChatRoute by remember { mutableStateOf(isOnChatRoute) }
      val context = LocalContext.current
@@ -14113,12 +13741,10 @@ index 394f275f..20ab4dfa 100644
 -    val billingManager = (context.applicationContext as LlmHubApplication).billingManager
 -    val isPremium by billingManager.isPremium.collectAsState()
 -
--    // Interstitial — only for free users
--    val interstitialAdManager = (context.applicationContext as LlmHubApplication).interstitialAdManager
- 
      LaunchedEffect(isOnChatRoute) {
          if (wasOnChatRoute && !isOnChatRoute) {
-@@ -84,12 +73,6 @@ fun LlmHubNavigation(
+             (context.applicationContext as? LlmHubApplication)?.inferenceService?.unloadModel()
+@@ -82,12 +73,6 @@ fun LlmHubNavigation(
          wasOnChatRoute = isOnChatRoute
      }
  
@@ -14131,7 +13757,7 @@ index 394f275f..20ab4dfa 100644
      NavHost(
          navController = navController,
          startDestination = startDestination
-@@ -104,8 +87,8 @@ fun LlmHubNavigation(
+@@ -102,12 +87,12 @@ fun LlmHubNavigation(
                          "translator" -> navController.navigate(Screen.Translator.route)
                          "transcriber" -> navController.navigate(Screen.Transcriber.route)
                          "scam_detector" -> navController.navigate(Screen.ScamDetector.route)
@@ -14142,7 +13768,12 @@ index 394f275f..20ab4dfa 100644
                          "creator_generation" -> navController.navigate(Screen.CreatorGeneration.route)
                          "vibevoice" -> navController.navigate(Screen.VibeVoice.route)
                          "image_upscale" -> navController.navigate(Screen.ImageUpscale.route)
-@@ -120,10 +103,6 @@ fun LlmHubNavigation(
+-                        "agent" -> navigateIfPremium(Screen.Agent.route)
++                        "agent" -> navController.navigate(Screen.Agent.route)
+                     }
+                 },
+                 onNavigateToSettings = {
+@@ -119,10 +104,6 @@ fun LlmHubNavigation(
                  onNavigateToChatHistory = {
                      navController.navigate(Screen.ChatHistory.route)
                  },
@@ -14153,21 +13784,7 @@ index 394f275f..20ab4dfa 100644
              )
          }
          
-@@ -153,13 +132,6 @@ fun LlmHubNavigation(
-             val chatId = backStackEntry.arguments?.getString("chatId") ?: "new"
-             val creatorId = backStackEntry.arguments?.getString("creatorId")
- 
--            // Trigger interstitial ad for free users starting a new chat
--            LaunchedEffect(chatId) {
--                if (!isPremium && chatId == "new" && activity != null) {
--                    interstitialAdManager.onNewChatStarted(activity)
--                }
--            }
--            
-             // We need to pass creatorId to ChatScreen/ViewModel somehow.
-             // Since ChatScreen takes a ViewModel, we might need to update ChatScreen signature
-             // or rely on ViewModel to handle "new" chat with params.
-@@ -283,9 +255,6 @@ fun LlmHubNavigation(
+@@ -276,9 +257,6 @@ fun LlmHubNavigation(
                  onNavigateToTerms = {
                      navController.navigate(Screen.Terms.route)
                  },
@@ -14177,7 +13794,7 @@ index 394f275f..20ab4dfa 100644
                  themeViewModel = themeViewModel
              )
          }
-@@ -295,9 +264,6 @@ fun LlmHubNavigation(
+@@ -288,9 +266,6 @@ fun LlmHubNavigation(
                  onNavigateBack = {
                      navController.popBackStack()
                  },
@@ -14187,7 +13804,7 @@ index 394f275f..20ab4dfa 100644
              )
          }
          
-@@ -331,10 +297,5 @@ fun LlmHubNavigation(
+@@ -324,12 +299,6 @@ fun LlmHubNavigation(
              )
          }
  
@@ -14196,22 +13813,15 @@ index 394f275f..20ab4dfa 100644
 -                onNavigateBack = { navController.popBackStack() }
 -            )
 -        }
-     }
- }
+-
+         composable(Screen.Agent.route) {
+             AgentScreen(
+                 onNavigateBack = { navController.popBackStack() },
 diff --git a/android/app/src/main/java/com/llmhub/llmhub/screens/ChatScreen.kt b/android/app/src/main/java/com/llmhub/llmhub/screens/ChatScreen.kt
-index 5edfea5c..448e8ba1 100644
+index 56541654..4b2a9c88 100644
 --- a/android/app/src/main/java/com/llmhub/llmhub/screens/ChatScreen.kt
 +++ b/android/app/src/main/java/com/llmhub/llmhub/screens/ChatScreen.kt
-@@ -41,8 +41,6 @@ import com.llmhub.llmhub.ui.components.StatusChip
- import com.llmhub.llmhub.ui.components.SectionHeader
- import com.llmhub.llmhub.viewmodels.ChatViewModel
- import com.llmhub.llmhub.viewmodels.ChatViewModelFactory
--import com.llmhub.llmhub.LlmHubApplication
--import com.llmhub.llmhub.ads.BannerAd
- import kotlinx.coroutines.launch
- import android.util.Log
- 
-@@ -110,9 +108,6 @@ fun ChatScreen(
+@@ -109,9 +109,6 @@ fun ChatScreen(
      // Embedding state
      val isEmbeddingEnabled by viewModel.isEmbeddingEnabled.collectAsState()
  
@@ -14221,19 +13831,7 @@ index 5edfea5c..448e8ba1 100644
      val isWebSearchEnabled by viewModel.isWebSearchEnabled.collectAsState()
      
      // TTS Service - use ViewModel's TTS service (same instance for auto-readout and manual)
-@@ -417,11 +412,6 @@ fun ChatScreen(
-                     }
-                 }
- 
--                // Banner ad for free users — sits above the message input
--                if (!appIsPremiumForSearch) {
--                    BannerAd(modifier = Modifier.fillMaxWidth())
--                }
--
-                 // Message input
-                 Box(modifier = Modifier.imePadding()) {
-                 MessageInput(
-@@ -456,9 +446,7 @@ fun ChatScreen(
+@@ -450,9 +447,7 @@ fun ChatScreen(
                          editedPromptText = ""
                      },
                      isWebSearchEnabled = isWebSearchEnabled,
@@ -14245,21 +13843,10 @@ index 5edfea5c..448e8ba1 100644
                  }
              }
 diff --git a/android/app/src/main/java/com/llmhub/llmhub/screens/FeatureScreens.kt b/android/app/src/main/java/com/llmhub/llmhub/screens/FeatureScreens.kt
-index a41f9452..be6b8884 100644
+index 7ecc653f..575c6d2e 100644
 --- a/android/app/src/main/java/com/llmhub/llmhub/screens/FeatureScreens.kt
 +++ b/android/app/src/main/java/com/llmhub/llmhub/screens/FeatureScreens.kt
-@@ -34,10 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
- import androidx.compose.ui.unit.DpSize
- import androidx.compose.ui.unit.dp
- import androidx.lifecycle.viewmodel.compose.viewModel
--import androidx.activity.ComponentActivity
- import coil.compose.AsyncImage
--import com.llmhub.llmhub.LlmHubApplication
--import com.llmhub.llmhub.ads.BannerAd
- import com.llmhub.llmhub.R
- import com.llmhub.llmhub.components.ModelSelectorCard
- import com.llmhub.llmhub.components.SelectableMarkdownText
-@@ -219,7 +216,6 @@ fun TranslatorScreen(
+@@ -218,7 +218,6 @@ fun TranslatorScreen(
      viewModel: TranslatorViewModel = viewModel()
  ) {
      val context = LocalContext.current
@@ -14267,17 +13854,7 @@ index a41f9452..be6b8884 100644
      val coroutineScope = rememberCoroutineScope()
      val keyboard = LocalSoftwareKeyboardController.current
      
-@@ -1372,9 +1368,6 @@ fun TranslatorScreen(
-                     color = MaterialTheme.colorScheme.surface
-                 ) {
-                     Column {
--                    if (!isPremium) {
--                        BannerAd(modifier = Modifier.fillMaxWidth())
--                    }
-                     if (isTranslating) {
-                         // Show Cancel button while translating
-                         OutlinedButton(
-@@ -1456,7 +1449,6 @@ fun TranscriberScreen(
+@@ -1452,7 +1451,6 @@ fun TranscriberScreen(
      
      // Audio recording components (same as Translator)
      val context = LocalContext.current
@@ -14285,72 +13862,32 @@ index a41f9452..be6b8884 100644
      val coroutineScope = rememberCoroutineScope()
      val audioService = remember { AudioInputService(context) }
      var recordedAudioData by remember { mutableStateOf<ByteArray?>(null) }
-@@ -1909,9 +1901,6 @@ fun TranscriberScreen(
-                     color = MaterialTheme.colorScheme.surface
-                 ) {
-                     Column {
--                    if (!isPremium) {
--                        BannerAd(modifier = Modifier.fillMaxWidth())
--                    }
-                     if (isTranscribing) {
-                         // Show Cancel button while transcribing
-                         OutlinedButton(
-@@ -2002,9 +1991,6 @@ fun ScamDetectorScreen(
+@@ -1995,8 +1993,6 @@ fun ScamDetectorScreen(
      viewModel: com.llmhub.llmhub.viewmodels.ScamDetectorViewModel = viewModel()
  ) {
      val context = LocalContext.current
 -    val activity = context as ComponentActivity
 -    val isPremium by (context.applicationContext as LlmHubApplication).billingManager.isPremium.collectAsState(initial = false)
--    val rewardedAdManager = remember { (context.applicationContext as LlmHubApplication).rewardedAdManager }
      val keyboard = LocalSoftwareKeyboardController.current
      val clipboardManager = LocalClipboardManager.current
      val coroutineScope = rememberCoroutineScope()
-@@ -2116,11 +2102,7 @@ fun ScamDetectorScreen(
-                     onModelSelected = { viewModel.selectModel(it) },
-                     onBackendSelected = { backend, deviceId -> viewModel.selectBackend(backend, deviceId) },
-                     onLoadModel = {
--                        if (isPremium) {
--                            viewModel.loadModel()
--                        } else {
--                            rewardedAdManager.showAdOrGrant(activity) { viewModel.loadModel() }
--                        }
-+                        viewModel.loadModel()
-                     },
-                     onUnloadModel = { viewModel.unloadModel() },
-                     filterMultimodalOnly = false
-@@ -2550,9 +2532,6 @@ fun ScamDetectorScreen(
-                     color = MaterialTheme.colorScheme.surface
-                 ) {
-                     Column {
--                    if (!isPremium) {
--                        BannerAd(modifier = Modifier.fillMaxWidth())
--                    }
-                     if (isAnalyzing) {
-                         FilledTonalButton(
-                             onClick = { viewModel.cancelAnalysis() },
-@@ -2635,4 +2614,3 @@ private fun TranscriptionCard(
+@@ -2617,5 +2613,3 @@ private fun TranscriptionCard(
+         }
      }
  }
- 
+-
 -
 diff --git a/android/app/src/main/java/com/llmhub/llmhub/screens/HomeScreen.kt b/android/app/src/main/java/com/llmhub/llmhub/screens/HomeScreen.kt
-index bdcfbe7c..d484dffb 100644
+index 0a9c3768..77780086 100644
 --- a/android/app/src/main/java/com/llmhub/llmhub/screens/HomeScreen.kt
 +++ b/android/app/src/main/java/com/llmhub/llmhub/screens/HomeScreen.kt
-@@ -37,7 +37,6 @@ import com.llmhub.llmhub.repository.GithubRepository
- import kotlinx.coroutines.delay
- import kotlinx.coroutines.launch
- import androidx.compose.ui.platform.LocalContext
--import com.llmhub.llmhub.ads.BannerAd
- import com.llmhub.llmhub.data.ThemePreferences
- 
- data class FeatureCard(
-@@ -50,18 +49,13 @@ data class FeatureCard(
+@@ -48,19 +48,13 @@ data class FeatureCard(
  )
  
  
 -/** Routes that require a Premium subscription. */
--private val PREMIUM_ROUTES = setOf("image_generator", "vibe_coder")
+-private val PREMIUM_ROUTES = setOf("image_generator", "vibe_coder", "agent")
+-
 -
  @OptIn(ExperimentalMaterial3Api::class)
  @Composable
@@ -14365,7 +13902,7 @@ index bdcfbe7c..d484dffb 100644
  ) {
      val uriHandler = LocalUriHandler.current
      val context = LocalContext.current
-@@ -183,50 +177,6 @@ fun HomeScreen(
+@@ -190,50 +184,6 @@ fun HomeScreen(
                      }
                      */
                      
@@ -14416,7 +13953,7 @@ index bdcfbe7c..d484dffb 100644
                      // Models Button
                      IconButton(onClick = onNavigateToModels) {
                          Icon(
-@@ -236,17 +186,6 @@ fun HomeScreen(
+@@ -243,17 +193,6 @@ fun HomeScreen(
                          )
                      }
  
@@ -14434,7 +13971,7 @@ index bdcfbe7c..d484dffb 100644
                      // Settings Button
                      IconButton(onClick = onNavigateToSettings) {
                          Icon(
-@@ -323,11 +262,8 @@ fun HomeScreen(
+@@ -330,11 +269,8 @@ fun HomeScreen(
                          feature = aiChatFeature,
                          cardHeight = heroHeight,
                          compact = compactCards,
@@ -14448,7 +13985,7 @@ index bdcfbe7c..d484dffb 100644
                      )
                  }
  
-@@ -345,16 +281,13 @@ fun HomeScreen(
+@@ -352,16 +288,13 @@ fun HomeScreen(
                          toolsFeatures.chunked(toolsColumns).forEach { rowFeatures ->
                              Row(horizontalArrangement = Arrangement.spacedBy(rowSpacing), modifier = Modifier.fillMaxWidth()) {
                                  rowFeatures.forEach { feature ->
@@ -14467,20 +14004,7 @@ index bdcfbe7c..d484dffb 100644
                                          )
                                      }
                                  }
-@@ -366,12 +299,6 @@ fun HomeScreen(
-                     }
-                 }
- 
--                if (!isPremium && !isLandscapeLayout) {
--                    item {
--                        BannerAd(modifier = Modifier.fillMaxWidth())
--                    }
--                }
--
-                 item { Spacer(modifier = Modifier.height(6.dp)) }
-             }
-         }
-@@ -754,5 +681,3 @@ fun rememberGithubIcon(): ImageVector {
+@@ -755,5 +688,3 @@ fun rememberGithubIcon(): ImageVector {
          }.build()
      }
  }
@@ -14526,10 +14050,10 @@ index 5ffafcd1..ed303bb8 100644
              }
 diff --git a/android/app/src/main/java/com/llmhub/llmhub/screens/PremiumScreen.kt b/android/app/src/main/java/com/llmhub/llmhub/screens/PremiumScreen.kt
 deleted file mode 100644
-index 8ea74a7e..00000000
+index 5721d511..00000000
 --- a/android/app/src/main/java/com/llmhub/llmhub/screens/PremiumScreen.kt
 +++ /dev/null
-@@ -1,365 +0,0 @@
+@@ -1,366 +0,0 @@
 -package com.llmhub.llmhub.screens
 -
 -import android.app.Activity
@@ -14717,11 +14241,6 @@ index 8ea74a7e..00000000
 -                    ) {
 -                        Column(modifier = Modifier.padding(20.dp)) {
 -                            PremiumFeatureRow(
--                                icon = Icons.Default.Block,
--                                tint = Color(0xFFFF7043),
--                                text = stringResource(R.string.premium_feature_no_ads)
--                            )
--                            PremiumFeatureRow(
 -                                icon = Icons.Default.Code,
 -                                tint = Color(0xFF7C4DFF),
 -                                text = stringResource(R.string.premium_feature_vibe_coder)
@@ -14752,11 +14271,17 @@ index 8ea74a7e..00000000
 -                                text = stringResource(R.string.premium_feature_memory)
 -                            )
 -                            PremiumFeatureRow(
+-                                icon = Icons.Default.SmartToy,
+-                                tint = Color(0xFFA78BFA),
+-                                text = stringResource(R.string.premium_feature_agent)
+-                            )
+-                            PremiumFeatureRow(
 -                                icon = Icons.Default.AutoAwesome,
 -                                tint = Color(0xFF00BCD4),
 -                                text = stringResource(R.string.premium_feature_future),
 -                                isLast = true
 -                            )
+-
 -                        }
 -                    }
 -
@@ -14896,18 +14421,10 @@ index 8ea74a7e..00000000
 -    }
 -}
 diff --git a/android/app/src/main/java/com/llmhub/llmhub/screens/SettingsScreen.kt b/android/app/src/main/java/com/llmhub/llmhub/screens/SettingsScreen.kt
-index 9569895e..cf8cf40d 100644
+index 98ab62aa..cb01006f 100644
 --- a/android/app/src/main/java/com/llmhub/llmhub/screens/SettingsScreen.kt
 +++ b/android/app/src/main/java/com/llmhub/llmhub/screens/SettingsScreen.kt
-@@ -42,7 +42,6 @@ import kotlinx.coroutines.withTimeoutOrNull
- import androidx.compose.ui.text.input.TextFieldValue
- import androidx.compose.runtime.rememberCoroutineScope
- import android.net.Uri
--import com.llmhub.llmhub.ads.ConsentManager
- import com.llmhub.llmhub.embedding.RagServiceManager
- import com.llmhub.llmhub.utils.FileUtils
- import com.llmhub.llmhub.R
-@@ -61,7 +60,6 @@ fun SettingsScreen(
+@@ -60,7 +60,6 @@ fun SettingsScreen(
      onNavigateToModels: () -> Unit,
      onNavigateToAbout: () -> Unit,
      onNavigateToTerms: () -> Unit,
@@ -14915,7 +14432,7 @@ index 9569895e..cf8cf40d 100644
      themeViewModel: ThemeViewModel = viewModel()
  ) {
      val uriHandler = LocalUriHandler.current
-@@ -76,8 +74,6 @@ fun SettingsScreen(
+@@ -75,8 +74,6 @@ fun SettingsScreen(
      val selectedEmbeddingModel by themeViewModel.selectedEmbeddingModel.collectAsState()
      val currentLanguage by themeViewModel.appLanguage.collectAsState()
      val autoReadoutEnabled by themeViewModel.autoReadoutEnabled.collectAsState()
@@ -14924,7 +14441,7 @@ index 9569895e..cf8cf40d 100644
  
      Scaffold(
          topBar = {
-@@ -140,8 +136,7 @@ fun SettingsScreen(
+@@ -139,8 +136,7 @@ fun SettingsScreen(
                          Icon(
                              Icons.Default.Storage,
                              contentDescription = null,
@@ -14934,7 +14451,7 @@ index 9569895e..cf8cf40d 100644
                              modifier = Modifier.size(24.dp)
                          )
  
-@@ -154,31 +149,18 @@ fun SettingsScreen(
+@@ -153,31 +149,18 @@ fun SettingsScreen(
                                  Text(
                                      text = stringResource(R.string.memory),
                                      style = MaterialTheme.typography.bodyLarge,
@@ -14970,7 +14487,7 @@ index 9569895e..cf8cf40d 100644
                                  checked = memoryEnabled,
                                  onCheckedChange = { enabled ->
                                      // Only allow enabling if embeddings/RAG are enabled AND an embedding model is selected
-@@ -244,14 +226,6 @@ fun SettingsScreen(
+@@ -243,14 +226,6 @@ fun SettingsScreen(
                                  },
                                  enabled = embeddingEnabled && !selectedEmbeddingModel.isNullOrBlank()
                              )
@@ -14985,7 +14502,7 @@ index 9569895e..cf8cf40d 100644
                      }
  
                      // Auto Readout toggle (Premium feature)
-@@ -264,8 +238,7 @@ fun SettingsScreen(
+@@ -263,8 +238,7 @@ fun SettingsScreen(
                          Icon(
                              Icons.Default.VolumeUp,
                              contentDescription = null,
@@ -14995,7 +14512,7 @@ index 9569895e..cf8cf40d 100644
                              modifier = Modifier.size(24.dp)
                          )
  
-@@ -278,45 +251,22 @@ fun SettingsScreen(
+@@ -277,45 +251,22 @@ fun SettingsScreen(
                                  Text(
                                      text = stringResource(R.string.auto_readout),
                                      style = MaterialTheme.typography.bodyLarge,
@@ -15045,38 +14562,11 @@ index 9569895e..cf8cf40d 100644
                      }
  
                      // Memory manager: allow paste/upload when memory is enabled
-@@ -802,16 +752,6 @@ fun SettingsScreen(
-                         onClick = onNavigateToTerms
-                     )
- 
--                    // Privacy & Ads — shows AdMob consent form (visible to all users)
--                    val activity = context as? androidx.activity.ComponentActivity
--                    SettingsItem(
--                        icon = Icons.Default.PrivacyTip,
--                        title = stringResource(R.string.privacy_ads_title),
--                        subtitle = stringResource(R.string.privacy_ads_subtitle),
--                        onClick = {
--                            activity?.let { ConsentManager.showPrivacyOptionsForm(it) }
--                        }
--                    )
-                 }
-             }
- 
 diff --git a/android/app/src/main/java/com/llmhub/llmhub/screens/VibeVoiceScreen.kt b/android/app/src/main/java/com/llmhub/llmhub/screens/VibeVoiceScreen.kt
-index b81afbba..bc3e3faf 100644
+index 4160bb06..178de8a4 100644
 --- a/android/app/src/main/java/com/llmhub/llmhub/screens/VibeVoiceScreen.kt
 +++ b/android/app/src/main/java/com/llmhub/llmhub/screens/VibeVoiceScreen.kt
-@@ -73,9 +73,7 @@ import androidx.compose.ui.text.font.FontWeight
- import androidx.compose.ui.text.style.TextAlign
- import androidx.compose.ui.unit.dp
- import androidx.lifecycle.viewmodel.compose.viewModel
--import com.llmhub.llmhub.LlmHubApplication
- import com.llmhub.llmhub.R
--import com.llmhub.llmhub.ads.BannerAd
- import com.llmhub.llmhub.components.ModelSelectorCard
- import com.llmhub.llmhub.ui.components.AudioInputService
- import com.llmhub.llmhub.ui.components.TtsService
-@@ -107,7 +105,6 @@ fun VibeVoiceScreen(
+@@ -106,7 +106,6 @@ fun VibeVoiceScreen(
      val transcription by viewModel.transcription.collectAsState()
  
      val context = LocalContext.current
@@ -15084,21 +14574,7 @@ index b81afbba..bc3e3faf 100644
  
      val snackbarHostState = remember { SnackbarHostState() }
      val coroutineScope = rememberCoroutineScope()
-@@ -526,13 +523,6 @@ fun VibeVoiceScreen(
-                     }
-                 }
- 
--                if (!isPremium) {
--                    BannerAd(
--                        modifier = Modifier
--                            .align(Alignment.BottomCenter)
--                            .fillMaxWidth()
--                    )
--                }
-             }
-         }
-     }
-@@ -588,4 +578,4 @@ fun VibeVoiceScreen(
+@@ -579,4 +578,4 @@ fun VibeVoiceScreen(
              }
          }
      }
@@ -15106,19 +14582,10 @@ index b81afbba..bc3e3faf 100644
 \ No newline at end of file
 +}
 diff --git a/android/app/src/main/java/com/llmhub/llmhub/screens/WritingAidScreen.kt b/android/app/src/main/java/com/llmhub/llmhub/screens/WritingAidScreen.kt
-index 395cb5ce..0733038e 100644
+index 192d4bf0..aff37b1b 100644
 --- a/android/app/src/main/java/com/llmhub/llmhub/screens/WritingAidScreen.kt
 +++ b/android/app/src/main/java/com/llmhub/llmhub/screens/WritingAidScreen.kt
-@@ -26,8 +26,6 @@ import androidx.compose.ui.text.input.KeyboardType
- import androidx.compose.ui.unit.DpSize
- import androidx.compose.ui.unit.dp
- import androidx.lifecycle.viewmodel.compose.viewModel
--import com.llmhub.llmhub.LlmHubApplication
--import com.llmhub.llmhub.ads.BannerAd
- import com.llmhub.llmhub.R
- import com.llmhub.llmhub.components.ModelSelectorCard
- import com.llmhub.llmhub.components.ThinkingAwareResultContent
-@@ -44,7 +42,6 @@ fun WritingAidScreen(
+@@ -43,7 +43,6 @@ fun WritingAidScreen(
      viewModel: WritingAidViewModel = viewModel()
  ) {
      val context = LocalContext.current
@@ -15126,16 +14593,6 @@ index 395cb5ce..0733038e 100644
      val keyboard = LocalSoftwareKeyboardController.current
      val clipboardManager = LocalClipboardManager.current
      
-@@ -517,9 +514,6 @@ fun WritingAidScreen(
-                 color = MaterialTheme.colorScheme.surface
-             ) {
-                 Column {
--                if (!isPremium) {
--                    BannerAd(modifier = Modifier.fillMaxWidth())
--                }
-                 if (isProcessing) {
-                     // Show Cancel button while processing
-                     OutlinedButton(
 diff --git a/android/app/src/main/java/com/llmhub/llmhub/utils/CodeBlockParser.kt b/android/app/src/main/java/com/llmhub/llmhub/utils/CodeBlockParser.kt
 index 74da0d2b..8ecc8b64 100644
 --- a/android/app/src/main/java/com/llmhub/llmhub/utils/CodeBlockParser.kt
@@ -15209,7 +14666,7 @@ index 00000000..3ae02379
 +    }
 +}
 diff --git a/android/gradle/libs.versions.toml b/android/gradle/libs.versions.toml
-index c91ec2c5..7667812a 100644
+index cb4be8d9..8833e20a 100644
 --- a/android/gradle/libs.versions.toml
 +++ b/android/gradle/libs.versions.toml
 @@ -5,7 +5,7 @@ ksp = "2.3.2"
