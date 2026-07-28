@@ -4,6 +4,147 @@
     <issue
         id="MissingPermission"
         message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`"
+        errorLine1="                        val loc = lm.getLastKnownLocation(p)"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/llmhub/llmhub/agent/AgentToolSet.kt"
+            line="74"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="MissingPermission"
+        message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`"
+        errorLine1="                    lm.requestLocationUpdates(provider, 0L, 0f, listener, android.os.Looper.getMainLooper())"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/llmhub/llmhub/agent/AgentToolSet.kt"
+            line="160"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="StringFormatInvalid"
+        message="Format string &apos;`failed_to_copy_image_with_error`&apos; is not a valid format string so it should not be passed to `String.format`"
+        errorLine1="        Toast.makeText(context, context.getString(R.string.failed_to_copy_image_with_error, e.message ?: &quot;&quot;), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/llmhub/llmhub/components/ChatComponents.kt"
+            line="1674"
+            column="33"/>
+        <location
+            file="src/main/res/values-nl/strings.xml"
+            line="289"
+            column="5"
+            message="This definition does not require arguments"/>
+    </issue>
+
+    <issue
+        id="StringFormatInvalid"
+        message="Format string &apos;`failed_to_save_image_with_error`&apos; is not a valid format string so it should not be passed to `String.format`"
+        errorLine1="                Toast.makeText(context, context.getString(R.string.failed_to_save_image_with_error, e.message ?: &quot;&quot;), Toast.LENGTH_SHORT).show()"
+        errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/llmhub/llmhub/components/ChatComponents.kt"
+            line="1711"
+            column="41"/>
+        <location
+            file="src/main/res/values-nl/strings.xml"
+            line="292"
+            column="5"
+            message="This definition does not require arguments"/>
+    </issue>
+
+    <issue
+        id="StringFormatInvalid"
+        message="Format string &apos;`vision_chat_cannot_open`&apos; is not a valid format string so it should not be passed to `String.format`"
+        errorLine1="                            content = context.getString(R.string.vision_chat_cannot_open, currentlyLoadedModel.name),"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/llmhub/llmhub/viewmodels/ChatViewModel.kt"
+            line="672"
+            column="39"/>
+        <location
+            file="src/main/res/values-da/strings.xml"
+            line="749"
+            column="5"
+            message="This definition does not require arguments"/>
+    </issue>
+
+    <issue
+        id="StringFormatInvalid"
+        message="Format string &apos;`vision_image_cannot_send`&apos; is not a valid format string so it should not be passed to `String.format`"
+        errorLine1="                                val errorMessage = context.getString(R.string.vision_image_cannot_send, currentModel!!.name)"
+        errorLine2="                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/com/llmhub/llmhub/viewmodels/ChatViewModel.kt"
+            line="1028"
+            column="52"/>
+        <location
+            file="src/main/res/values-da/strings.xml"
+            line="775"
+            column="5"
+            message="This definition does not require arguments"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;multimodal_format&quot; is not translated in &quot;fr&quot; (French)"
+        errorLine1="    &lt;string name=&quot;multimodal_format&quot;>%1$s multimodal&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="42"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;tos_welcome&quot; is not translated in &quot;pt&quot; (Portuguese)"
+        errorLine1="    &lt;string name=&quot;tos_welcome&quot;>Welcome to LLM Hub. By using our application, you agree to be bound by these Terms of Service. Please read them carefully.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="88"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;whisper_model_label&quot; is not translated in &quot;de&quot; (German), &quot;ru&quot; (Russian), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;it&quot; (Italian), &quot;fr&quot; (French), &quot;es&quot; (Spanish), &quot;iw&quot; (Hebrew), &quot;zh&quot; (Chinese), &quot;ar&quot; (Arabic), &quot;vi&quot; (Vietnamese), &quot;th&quot; (Thai), &quot;uk&quot; (Ukrainian), &quot;ja&quot; (Japanese), &quot;fa&quot; (Persian), &quot;id&quot; (Indonesian), &quot;pl&quot; (Polish), &quot;da&quot; (Danish), &quot;he&quot; (Hebrew), &quot;nl&quot; (Dutch), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;whisper_model_label&quot;>Whisper Model&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="903"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;agent_enable_gemma_audio&quot; is not translated in &quot;de&quot; (German), &quot;ru&quot; (Russian), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;it&quot; (Italian), &quot;fr&quot; (French), &quot;es&quot; (Spanish), &quot;iw&quot; (Hebrew), &quot;zh&quot; (Chinese), &quot;ar&quot; (Arabic), &quot;vi&quot; (Vietnamese), &quot;th&quot; (Thai), &quot;uk&quot; (Ukrainian), &quot;ja&quot; (Japanese), &quot;fa&quot; (Persian), &quot;id&quot; (Indonesian), &quot;pl&quot; (Polish), &quot;da&quot; (Danish), &quot;he&quot; (Hebrew), &quot;nl&quot; (Dutch), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;agent_enable_gemma_audio&quot;>Enable Gemma Audio (Voice Mode)&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="915"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="PermissionImpliesUnsupportedChromeOsHardware"
+        message="Permission exists without corresponding hardware `&lt;uses-feature android:name=&quot;android.hardware.telephony&quot; android:required=&quot;false&quot; />` tag"
+        errorLine1="    &lt;uses-permission android:name=&quot;android.permission.SEND_SMS&quot; />"
+        errorLine2="     ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="13"
+            column="6"/>
+    </issue>
+
+    <issue
+        id="MissingPermission"
+        message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`"
         errorLine1="            audioRecord = AudioRecord("
         errorLine2="                          ^">
         <location
