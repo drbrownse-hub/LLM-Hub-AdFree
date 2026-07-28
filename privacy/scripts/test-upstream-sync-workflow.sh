@@ -19,3 +19,22 @@ grep -qF 'gh label create "$title" --repo "$GITHUB_REPOSITORY" --color "B60205" 
   echo "Failure reporting must ensure the upstream-sync-failure label exists." >&2
   exit 1
 }
+
+grep -qF 'if git -C "$candidate" ls-remote --exit-code fork refs/heads/dev >/dev/null 2>&1; then' "$workflow" || {
+  echo "Sync must check whether the dev branch already exists." >&2
+  exit 1
+}
+
+grep -qF 'git -C "$candidate" push fork HEAD:refs/heads/dev --force-with-lease=refs/heads/dev' "$workflow" || {
+  echo "Existing dev branches must keep force-with-lease protection." >&2
+  exit 1
+}
+
+awk '
+  /^          else$/ { in_else = 1; next }
+  in_else && /^            git -C "\$candidate" push fork HEAD:refs\/heads\/dev$/ { found = 1 }
+  END { exit !found }
+' "$workflow" || {
+  echo "Missing dev branches must be created by the sync workflow." >&2
+  exit 1
+}

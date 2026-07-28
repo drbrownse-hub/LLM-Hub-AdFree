@@ -61,8 +61,12 @@ jobs:
             git -C "$candidate" commit -m "chore: sync upstream $upstream_sha"
           fi
           git -C "$candidate" remote add fork "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git -C "$candidate" fetch fork dev:refs/remotes/fork/dev
-          git -C "$candidate" push fork HEAD:refs/heads/dev --force-with-lease=refs/heads/dev
+          if git -C "$candidate" ls-remote --exit-code fork refs/heads/dev >/dev/null 2>&1; then
+            git -C "$candidate" fetch fork dev:refs/remotes/fork/dev
+            git -C "$candidate" push fork HEAD:refs/heads/dev --force-with-lease=refs/heads/dev
+          else
+            git -C "$candidate" push fork HEAD:refs/heads/dev
+          fi
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "upstream_sha=$upstream_sha" >> "$GITHUB_OUTPUT"
       - name: Create or update sync failure issue
