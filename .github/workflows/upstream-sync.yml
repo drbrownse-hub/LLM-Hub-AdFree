@@ -44,6 +44,8 @@ jobs:
 
           candidate="$RUNNER_TEMP/candidate"
           git -C "$upstream_dir" worktree add --detach "$candidate" "$upstream_sha"
+          git -C "$candidate" config user.name "github-actions[bot]"
+          git -C "$candidate" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           shopt -s nullglob
           patches=("$GITHUB_WORKSPACE"/privacy/patches/*.patch)
           (( ${#patches[@]} > 0 )) || { echo "No privacy patch series is available." >&2; exit 1; }
@@ -54,15 +56,17 @@ jobs:
           bash "$candidate/privacy/scripts/verify-android-source.sh"
           (cd "$candidate/android" && ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug)
           git -C "$candidate" diff --check
-          git -C "$candidate" config user.name "github-actions[bot]"
-          git -C "$candidate" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C "$candidate" add privacy .github
           if ! git -C "$candidate" diff --cached --quiet; then
             git -C "$candidate" commit -m "chore: sync upstream $upstream_sha"
           fi
           git -C "$candidate" remote add fork "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git -C "$candidate" fetch fork dev:refs/remotes/fork/dev
-          git -C "$candidate" push fork HEAD:refs/heads/dev --force-with-lease=refs/heads/dev
+          if git -C "$candidate" ls-remote --exit-code fork refs/heads/dev >/dev/null 2>&1; then
+            git -C "$candidate" fetch fork dev:refs/remotes/fork/dev
+            git -C "$candidate" push fork HEAD:refs/heads/dev --force-with-lease=refs/heads/dev
+          else
+            git -C "$candidate" push fork HEAD:refs/heads/dev
+          fi
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "upstream_sha=$upstream_sha" >> "$GITHUB_OUTPUT"
       - name: Create or update sync failure issue
@@ -72,6 +76,7 @@ jobs:
         run: |
           set -euo pipefail
           title='upstream-sync-failure'
+          gh label create "$title" --repo "$GITHUB_REPOSITORY" --color "B60205" --description "Automated upstream synchronization failed" --force
           issue="$(gh issue list --repo "$GITHUB_REPOSITORY" --label "$title" --state open --json number --jq '.[0].number')"
           body="Upstream synchronization failed. The dev branch was not updated. Inspect run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           if [[ -n "$issue" ]]; then
