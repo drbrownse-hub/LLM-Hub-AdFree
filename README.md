@@ -1,3 +1,49 @@
+# PREFACE
+I am not an android or iOS developer, and I'm not even a developer propper - just an amature with a ChatGPT subscriptions. I can and will verify changes made and app functionality on android, but I won't be able to test iOS perfomance - please create issues if this doesn't work on Apple devices.
+
+This fork was created to make a true privacy first app. Current implementation contains multiple add and tracking libraries used for monetization.
+This fork is non-commercial, I will not distribute it on any store. All rights belong to the original creator.
+# A note on LLM Hub tracking
+## Here's what was found:
+
+1. **Google AdMob on Android**
+
+   * Banner ads
+   * Interstitial ads
+   * Rewarded ads
+- removed by original developer as of version 0.5
+
+2. **Google AdMob on iOS**
+
+   * Banner ads
+   * Interstitial ads
+
+3. **Google UMP on Android and iOS**
+
+   * Regional consent handling
+   * Personalized-ad and privacy choices
+   * Consent-status persistence
+
+4. **Android Advertising ID**
+
+   * Explicit `AD_ID` permission
+
+5. **RunAnywhere telemetry on iOS**
+
+   * Persistent device identifier
+   * Device registration
+   * AI usage and performance events
+   * Model and download events
+   * Hardware, battery and system information
+   * Batched HTTP telemetry uploads
+
+6. **Local ad event counters**
+
+   * Interstitial display frequency
+   * Premium-based ad suppression
+
+---
+below is the original readme contents
 # LLM Hub 🤖
 
 **LLM Hub** is an open-source mobile app for on-device LLM chat, image generation, and video generation, available for both **Android** and **iOS**. It's optimized for mobile usage (CPU/GPU/NPU acceleration) and supports multiple model formats so you can run powerful models locally and privately.
