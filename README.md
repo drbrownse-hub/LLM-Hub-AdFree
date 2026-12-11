@@ -1,3 +1,7 @@
+# THIS PROJECT WAS ABANDONED
+
+I played around with LLM-hub and found it disappointing. So I just don's see a reason to work on a free fork.
+
 # PREFACE
 I am not an android or iOS developer, and I'm not even a developer propper - just an amature with a ChatGPT subscriptions. I can and will verify changes made and app functionality on android, but I won't be able to test iOS perfomance - please create issues if this doesn't work on Apple devices.
 
